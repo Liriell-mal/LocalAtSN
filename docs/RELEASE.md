@@ -4,10 +4,11 @@ Version: **0.1.0rc3** (Git tag `v0.1.0rc3`). License: MIT for original
 LocalAtSN source and original synthetic fixtures. Repository name:
 **LocalAtSN**, public visibility authorized by the owner after review.
 
-**Publication held for dependency qualification and focused independent review.**
+**Publication held for focused independent review and separate authorization.**
 The earlier Claude Code verdict was GO WITH CONDITIONS for `7b5506f`; it does not
-cover the new PyAV 18.1.1 correction. Acquisition/static verification are complete,
-but isolated execution approval and native functional qualification are pending.
+cover the new PyAV 18.1.1 correction. Acquisition/static verification, exact-runtime
+approval and targeted native functional qualification are complete. No active
+runtime replacement or publication is authorized by the qualification grant.
 Owner functional acceptance and incomplete semantic qualification remain distinct.
 
 ## Candidate contents

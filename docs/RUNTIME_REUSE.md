@@ -10,6 +10,11 @@ Complete static artifact checks, obtain the explicit required signature exceptio
 then run normal synthetic qualification before preparing a replacement. Preserve
 the previous runtime and its matching configuration/inventory/approval together
 for rollback. No active runtime has yet been replaced by this correction.
+The exact owner qualification grant and signature exception were recorded before
+execution, and targeted normal media/transcription/integration checks pass. The
+owner withdrew the additional OS filesystem-isolation requirement for these
+specific tests. Neither that waiver nor the artifact grant applies automatically
+to another environment. Activation and publication require separate approval.
 
 First complete LocalASR's own runtime setup and approval. The integration expects
 `runtime/independent/local.json` (including `python`), `inventory.json`, and the

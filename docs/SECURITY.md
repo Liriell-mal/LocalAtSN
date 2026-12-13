@@ -64,8 +64,10 @@ traversal and malformed input rejection, external Python network denial, tampere
 source/reference checks, stale exports and bounded cleanup. It does not certify
 native dependencies, resistance to every malformed codec, or clinical suitability.
 The dependency correction subsequently acquired the official PyAV 18.1.1 wheel
-and statically checked its hash, RECORD and signatures. Native execution approval
-and qualification remain pending; no GPU benchmark was added. Dependencies remain
+and statically checked its hash, RECORD and signatures. Exact-artifact signature
+exceptions were explicitly approved before targeted native qualification passed.
+The owner withdrew the extra OS filesystem confinement requirement for these tests;
+this is not a native sandbox certification. No GPU benchmark was added. Dependencies remain
 separately installed/licensed; this review is not a blanket vulnerability
 certification of those installations.
 

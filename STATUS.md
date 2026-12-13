@@ -1,6 +1,6 @@
 # LocalAtSN status — 2026-12-13
 
-**0.1.0rc3 — experimental MIT candidate; dependency maintenance in progress.**
+**0.1.0rc3 — experimental MIT candidate; dependency correction awaits focused review.**
 
 - **GO for supervised personal use.** The owner reports successful real-world
   functional acceptance, including operation with the internet disconnected.
@@ -13,8 +13,9 @@
   The new PyAV correction is outside that review and requires a focused review.
 - PyAV 18.1.1 is prepared in an isolated LocalASR runtime. Acquisition, published
   wheel hash, RECORD and native signature checks are complete. All 72 new native
-  files are unsigned; explicit execution approval and functional qualification
-  remain pending. The active 18.1.0 runtime has not been replaced.
+  files are unsigned; the owner explicitly accepted the exact exception before
+  execution. Nine synthetic media decode cases, four LocalASR transcription/export
+  cases and both LocalAtSN ASR profiles pass. The active 18.1.0 runtime is unchanged.
 
 The reviewed candidate was prepared in a separate source-only Git repository with
 one root commit, no imported development history and no remote at review. The original repository
@@ -26,11 +27,12 @@ original synthetic regression fixtures are included.
 Application source behavior is unchanged from the accepted development baseline;
 the pre-release version, publication documentation and test packaging are updated.
 The candidate standard-library suite passes **113/113**. The external PyAV
-dependency correction is pending native qualification. No new model, GPU
+dependency correction passes targeted native qualification. No new model, GPU
 benchmark or architecture work was performed.
 
 The owner authorizes this dependency maintenance, including locks, documentation
 and normal synthetic functional tests, but prohibits publication before focused
 independent review. No vulnerability reproduction or exploit testing is requested.
-After qualification and review, publish only the verified candidate's main branch
-and mark v0.1.0rc3 as a pre-release. Never publish private or rollback branches.
+Active-runtime replacement and publication require separate owner approval after
+focused review. Any future publication must use only the verified candidate's
+main branch and mark v0.1.0rc3 as a pre-release. Never publish private or rollback branches.

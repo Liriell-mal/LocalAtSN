@@ -14,8 +14,9 @@ of semantic fidelity, or qualification for sensitive clinical use. Architecture
 and features are frozen; maintenance is limited to actual defects.
 
 The earlier independent review covered candidate `7b5506f`. A subsequent PyAV
-dependency correction is being prepared and requires focused independent review.
-**Publication is on hold**, including native runtime approval and qualification.
+dependency correction has passed targeted isolated functional qualification and
+requires focused independent review. **Publication remains on hold**; active
+runtime replacement and publication require separate approval.
 See [status](STATUS.md) and [evaluation](EVALUATION.md).
 
 ## Features

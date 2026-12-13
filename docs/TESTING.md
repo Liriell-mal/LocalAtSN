@@ -24,7 +24,8 @@ checks for a JavaScript/V8 harness. They are retained as source, not a claim of 
 new real-browser pass. Their historical results are listed in EVALUATION.md.
 `tests/pdf_unicode.py` is an optional integration suite for a separately approved
 LocalASR bridge interpreter/runtime and local font installation. It is not part
-of the stdlib command and was not rerun during publication preparation. It writes
+of the stdlib command; all eight tests passed against the isolated PyAV maintenance
+runtime after its explicit approval. It writes
 synthetic output under ignored `work/`; no PDF is included in Git.
 
 After setting up a new machine, use non-sensitive invented input to verify

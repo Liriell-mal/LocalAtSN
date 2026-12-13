@@ -18,9 +18,33 @@ Independent Claude Code review of candidate `7b5506f` was **GO WITH CONDITIONS**
 Subsequent dependency maintenance replaces the planned PyAV 18.1.0 pin with
 18.1.1 and requires focused independent review before any publication. The
 official wheel hash and RECORD match; its 72 native files lack Authenticode
-signatures. Isolated native execution approval and normal functional qualification
-are pending. No new native binary, inference or semantic benchmark has run for
-this correction. Historical results below remain historical.
+signatures. The owner explicitly approved the exact exception and subsequently
+withdrew the additional OS filesystem-isolation requirement. Targeted isolated
+functional qualification passes; active-runtime replacement and publication remain
+subject to separate approval. Historical benchmark results below remain historical.
+
+## Targeted PyAV 18.1.1 functional qualification
+
+- Nine synthetic decode cases pass: WAV/MP3/MP4/MOV with a tone and with locally
+  generated invented speech, plus a valid six-channel film-order MOV. The custom
+  channel order FL/FC/FR/BL/BR/LFE is verified after reopening the file.
+- Four real LocalASR transcription/export cases pass with the existing Whisper
+  small model and CPU profile. The invented 12.46-second sentence produces four
+  valid timestamped segments; JSON/SRT/TXT preserve text/timing, PDF exports succeed,
+  and source/raw files remain unchanged.
+- Both LocalAtSN bridge profiles, reference and vad_regions, pass real ASR,
+  canonical JSON validation and transcript PDF export. VAD finds one speech region.
+- Eight native Unicode/PDF regressions pass. The standard-library suites remain
+  70/70 for LocalASR and 113/113 for LocalAtSN.
+- Loaded isolated native runtime files match the authorized inventory; no old
+  runtime, external FFmpeg executable or excluded package is loaded. Python
+  network guards report no attempted network operation in the six ASR cases.
+
+Tests used non-administrator execution, offline settings and invented data only.
+They are normal functional checks, not vulnerability reproduction, exploit testing,
+semantic benchmarks, GPU benchmarks or a clean-machine qualification. The owner
+accepted the residual risk of ordinary process execution; no restrictive OS
+filesystem sandbox or comprehensive native network monitoring is claimed.
 
 ## Historical measured configuration
 
@@ -118,4 +142,4 @@ Test output is written to ignored `work/`. See [testing](docs/TESTING.md).
 | Clean-machine LocalAtSN installation | Not qualified by this publication preparation |
 | Security or clinical certification | Not claimed |
 | Independent final publication review | Earlier candidate reviewed; new PyAV correction awaits focused review |
-| PyAV 18.1.1 dependency correction | Official wheel statically verified; isolated execution approval and native functional tests pending |
+| PyAV 18.1.1 dependency correction | Exact artifacts approved; targeted isolated functional checks pass; focused review and activation approval pending |
