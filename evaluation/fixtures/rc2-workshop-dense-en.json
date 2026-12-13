@@ -1,0 +1,370 @@
+{
+  "schema": "localatsn.transcript.v1",
+  "revision": 0,
+  "reviewed": false,
+  "language": "en",
+  "duration": 7200,
+  "segments": [
+    {
+      "id": "s000001",
+      "start": 0,
+      "end": 120,
+      "text": "Right, let's start the workshop with what this programme actually is. We have three empty shop units, an old reading room, and a loading court. The proposal is to share them between the repair group, the archive volunteers and the evening classes. It is not approval to convert all five spaces at once. The council funded a feasibility stage for the reading room and one shop, with the other locations kept as alternatives. I said all three shops in the invitation, which was misleading. We need an option that can be reversed if the building survey finds a serious problem. Also, please separate what someone has suggested today from what the committee has already voted for."
+    },
+    {
+      "id": "s000002",
+      "start": 120,
+      "end": 240,
+      "text": "For the electrical survey, there are two different capacities on the drawing. The incoming supply is rated at eighty amps, but that doesn't give us eighty amps at every socket. The rear circuit is protected at sixteen, and the extension leads don't increase that. A kettle, a space heater and the soldering stations on the same rear circuit could trip it even if the front rooms seem fine. Please don't solve this by fitting a bigger breaker. The electrician needs to check the cable size and the protective arrangement first. The survey quote includes testing the fixed installation, but not replacing faulty appliances brought by the repair group."
+    },
+    {
+      "id": "s000003",
+      "start": 240,
+      "end": 360,
+      "text": "The archive's first priority is keeping the donor files separate from the public catalogue. An accession number identifies an object; it is not permission to publish the donor's address. We should capture the address once in the restricted record and use the accession number elsewhere. One volunteer suggested copying all the donor spreadsheets into the catalogue so nothing gets lost. That would retain information, yes, but it would also expose information that was never intended for publication. The alternative is a linked restricted table with access reviewed by the archive lead. We haven't yet agreed who can export that table, which is different from who can read one record."
+    },
+    {
+      "id": "s000004",
+      "start": 360,
+      "end": 480,
+      "text": "Moving to bookings, the evening class needs ninety-minute sessions, but a reservation must include fifteen minutes on each side for setup and clearing. So a class from six until half past seven occupies the room from quarter to six until quarter to eight. We must not show those margins as separate bookable slots. A request is not confirmed just because it has been submitted. The coordinator must check the room and the equipment together. A projector reservation with no room is not useful, and two room reservations must not both depend on the only portable hearing loop. At the moment there is one loop, not one per room."
+    },
+    {
+      "id": "s000005",
+      "start": 480,
+      "end": 600,
+      "text": "I'm going to interrupt the room discussion with the grant figures because the deadline comes first. The maximum contribution is forty-eight thousand euros, paid in two instalments. It is not forty-eight thousand for each building. Our own contribution must be at least one quarter of eligible project cost. Donated labour may count only if the funder accepts the valuation; we can't just put an hourly rate into the spreadsheet and call it cash. The first instalment can arrive after approval, while the second depends on the completion evidence. We need enough cash to cover invoices before that second payment. The treasurer has not yet produced a cash-flow schedule."
+    },
+    {
+      "id": "s000006",
+      "start": 600,
+      "end": 720,
+      "text": "On the network diagram, the little blue box is a local switch, not an internet router. The catalogue stations should still be able to reach the local catalogue when the outside connection is unavailable. That doesn't mean every feature works offline: the supplier's remote reservation service would not. For the trial we can keep a local booking register and reconcile it later, but somebody must own reconciliation. If two people reserve the same slot during a disconnection, the earlier timestamp alone should not automatically cancel an accessibility accommodation. That is a conflict for the coordinator, with both requests preserved. We have not approved a cloud migration of the archive."
+    },
+    {
+      "id": "s000007",
+      "start": 720,
+      "end": 840,
+      "text": "For tool lending, a deposit isn't the same thing as a fee. The proposed deposit is twenty euros per borrower, regardless of whether they take one small tool or three. It is returned after the tools are checked, except for an evidenced deduction that the borrower can challenge. Consumables such as sandpaper would be sold separately. There was a proposal to waive deposits for people referred by the community centre, but we have not voted on that. Please don't build the waiver into the application form yet. A borrower who cannot pay should still be able to ask about supervised use on site; that route does not involve taking a tool home."
+    },
+    {
+      "id": "s000008",
+      "start": 840,
+      "end": 960,
+      "text": "The loading court sounds like an obvious place for deliveries, but the resurfacing drawing covers only the centre strip. There is a raised edge near the reading-room entrance and a drainage channel that a trolley's small wheels can catch in. The contractor's offer to make the court 'accessible' needs a drawing of the whole route, from the vehicle to the storage door. A smooth central patch does not prove that the route works. We should ask a wheelchair user and a volunteer moving a loaded trolley to try the temporary route before accepting it. That is a practical test, not a certificate that the entire building meets every requirement."
+    },
+    {
+      "id": "s000009",
+      "start": 960,
+      "end": 1080,
+      "text": "Can we go back to the catalogue for a minute? There are two dates on the carpenter's photograph. The writing on the reverse says nineteen thirty-one, while the donation form says nineteen thirty-seven. We don't know whether one is the date the picture was taken and the other the date the print was made. Do not select the earlier date just because it sounds more historically interesting. Record both dates with their respective sources and leave the interpretation open. If a later interview resolves it, preserve the original entries and add the interpretation with the interview reference. That is different from quietly overwriting the old date field."
+    },
+    {
+      "id": "s000010",
+      "start": 1080,
+      "end": 1200,
+      "text": "We also need to stop treating the air-quality monitor as a verdict on whether a room is safe. The cheap unit reports carbon dioxide, temperature and relative humidity; it does not detect every contaminant produced by a repair activity. If people use adhesives, low carbon dioxide does not establish that the solvent exposure is acceptable. The workshop leader must check the materials and ventilation arrangements separately. A broken sensor cable might leave the display showing its last reading. The log therefore needs an age indicator, so staff can tell a current reading from one that has not changed because communication failed. We haven't selected alarm thresholds yet."
+    },
+    {
+      "id": "s000011",
+      "start": 1200,
+      "end": 1320,
+      "text": "The proposed opening pattern is Wednesday afternoon and Saturday morning for the first month. That is based on volunteer availability, not evidence that these are the most useful times for residents. The consultation needs to include people who cannot attend those sessions. A web survey alone would miss some of them. We can put a paper form in the library and ask the tenants' group to collect responses, without requiring people to explain a disability or give their full address. A postcode sector may be enough for travel analysis, but the analyst should confirm that before we collect it. We have not decided to extend to evening opening."
+    },
+    {
+      "id": "s000012",
+      "start": 1320,
+      "end": 1440,
+      "text": "There is a subtle point in the grant formula. When we say one quarter, we mean one quarter of total eligible cost, not one quarter of the grant payment. If the eligible cost were sixty-four thousand, a forty-eight-thousand grant and sixteen thousand from us would satisfy that share. If the project costs more than that, the maximum grant doesn't rise. The quotation for decorative signs may be ineligible; we are waiting for the funder's answer. Until then, the financial plan should show it as an uncertain item rather than assuming it counts toward the match. The example is a calculation, not an approved sixty-four-thousand budget."
+    },
+    {
+      "id": "s000013",
+      "start": 1440,
+      "end": 1560,
+      "text": "For digital backup, the working catalogue and its attached photographs should be included together. A database export without its image files would be an incomplete recovery set. We propose a daily local copy and a weekly copy on a removable drive kept in the separate locked cabinet. Calling the second drive a backup is not enough: we need to restore a sample catalogue on a spare computer before public opening. The person doing that exercise should be able to find the instructions without asking the developer. We have not decided the retention schedule for old backup sets, and a synchronization service must not be described as the same thing as a recoverable historical backup."
+    },
+    {
+      "id": "s000014",
+      "start": 1560,
+      "end": 1680,
+      "text": "The training plan has three parts that keep getting combined in the draft timetable. Everyone needs the welcome and incident-reporting briefing. Only people supervising repair activities need the tool-specific competence check. Only designated catalogue reviewers can approve public descriptions. Attendance at the general briefing does not qualify somebody to supervise a soldering station or approve an attribution. A skilled volunteer may bring evidence of prior experience, but the workshop lead still has to record the local sign-off. We should not invent a formal external accreditation that the group does not possess. The attendance sheet and the competence record need different columns."
+    },
+    {
+      "id": "s000015",
+      "start": 1680,
+      "end": 1800,
+      "text": "On procurement, the lowest headline price is not necessarily the lowest comparable offer. The two ventilation quotes use different assumptions: one includes duct cleaning and the other leaves it to us. The second also assumes there is a working electrical connection at the proposed fan position. We should ask both suppliers to price the same scope before recommending one. A supplier's promise that the unit is quiet is not a measured sound level in our room. The evening class uses recorded speech, so a fan that seems unobtrusive during a busy repair session could still interfere with teaching. No supplier has been selected today."
+    },
+    {
+      "id": "s000016",
+      "start": 1800,
+      "end": 1920,
+      "text": "I want to challenge the proposal to use a shared login at the catalogue desk. It makes the first week easier, but then we can't tell which account approved a change. Individual accounts are the proposal from the archive lead. The volunteers are concerned that account recovery will interrupt a session, and that concern is reasonable; we need a simple local recovery process with a second authorized person. It should not depend on sending a password by email. This does not mean recording everyone's password in a spreadsheet. We have agreement to test individual accounts, not to give every volunteer administrator access."
+    },
+    {
+      "id": "s000017",
+      "start": 1920,
+      "end": 2040,
+      "text": "For the building survey, the damp mark behind the shelves is evidence of moisture at some point, not proof that the roof is currently leaking. The caretaker says it became darker after the gutter overflowed last winter. Another person thinks a cold external wall could cause condensation. The surveyor needs to distinguish those possibilities before we buy a dehumidifier or replace the roof covering. Moving the shelves may let the wall dry, but we should photograph and date the condition before doing so. There is no confirmed mould identification in the report we have. Please avoid turning someone's description of a smell into a laboratory finding."
+    },
+    {
+      "id": "s000018",
+      "start": 2040,
+      "end": 2160,
+      "text": "A quick note about how we count participation. A person attending three sessions is one distinct participant and three attendances. Those measures answer different questions. We can count sessions without collecting names, but a reliable distinct-person count needs some way to avoid double counting. Asking people to create a permanent public profile would be disproportionate for this small pilot. The analyst suggested a voluntary anonymous code, with a warning that forgetting a code could still inflate the count. We must report that uncertainty, and we must not divide attendance totals by room capacity and call the result unique-user reach."
+    },
+    {
+      "id": "s000019",
+      "start": 2160,
+      "end": 2280,
+      "text": "Let me clarify the order of work in the reading room. The wall survey comes before the shelves are fixed in place, and the electrical inspection comes before the public computers are installed. Those are dependencies, not necessarily different weeks; the contractors can coordinate visits if the required checks still happen first. Moving the classes temporarily into the front shop is an option if the room is delayed. That option needs a check of access, toilets and the hearing loop, so it isn't a guaranteed fallback. The committee asked for a contingency plan, but did not authorize paying two sets of rent indefinitely."
+    },
+    {
+      "id": "s000020",
+      "start": 2280,
+      "end": 2400,
+      "text": "Sorry, I lost my place. The tool register should identify the individual tool, not just its type. Two drills of the same model can have different inspection histories. A serial number is useful if present, but some donated hand tools have none, so we need our own stable label. Replacing a worn handle does not necessarily create a new asset; replacing the entire tool does. The old inspection history should remain attached to the old asset record. A printed label that falls off must be replaced with the same identifier after the tool is positively matched, not with a fresh identifier that makes its overdue inspection disappear."
+    },
+    {
+      "id": "s000021",
+      "start": 2400,
+      "end": 2520,
+      "text": "Returning to the network after looking at the supplier contract, I need to correct one thing. The local catalogue works without the internet only after the station has received its initial credentials and a complete local copy. A brand-new laptop taken straight out of its box will not be ready just because the switch is on. We should provision and test each public station before the opening weekend. The remote reservation supplier allows a nightly export, but we have not checked whether it includes cancellations. Importing only new bookings could leave cancelled events blocking rooms. Please test a create-change-cancel sequence, not merely a successful login."
+    },
+    {
+      "id": "s000022",
+      "start": 2520,
+      "end": 2640,
+      "text": "For the archive scanning table, the useful rate is finished records, not pages passing through the scanner. Somebody quoted two hundred pages an hour from the hardware brochure. That does not include checking orientation, associating the image with the right accession, recording a missing page, or reviewing permissions. A fragile folded map may take longer than a folder of clear typed sheets, and forcing the map through the automatic feeder could damage it. We should time three representative batches and keep the differences visible. If we publish an average, give the mix of material as well. There is no agreed production quota for volunteers."
+    },
+    {
+      "id": "s000023",
+      "start": 2640,
+      "end": 2760,
+      "text": "The accessibility consultation has another practical implication. The lift at the side entrance is operated by a staff key. A route is not independently usable if the visitor has to wait outside until someone notices them. We could provide a bell, but the bell needs a response procedure and a fallback if the desk is unattended. A participant in the consultation preferred moving the class to the ground-floor shop instead. Another preferred keeping the reading room because it has better acoustics. We should record both preferences; there is no single 'accessibility view' that settles the location choice for everyone."
+    },
+    {
+      "id": "s000024",
+      "start": 2760,
+      "end": 2880,
+      "text": "On tool deposits, the twenty-euro figure we mentioned earlier is for ordinary hand tools. The proposed specialist camera kit would have a separate deposit because its replacement cost is much higher, but no amount has been agreed. This means we cannot advertise a single deposit covering every item. The committee wants a clear exception list before launch, not a surprise charge at the desk. A deposit also does not replace checking whether a borrower has completed the appropriate induction. We should explain that access restrictions relate to the equipment and training, not to an assumption about the person's competence based on age or occupation."
+    },
+    {
+      "id": "s000025",
+      "start": 2880,
+      "end": 3000,
+      "text": "The electrician has now explained the test sequence, but this is still a proposed sequence. First inspect and isolate any defective fixed circuits; then test the repaired circuits before reconnecting equipment. A plug-in appliance test is not a substitute for checking the building wiring. Portable items donated by the public need a separate intake decision, especially if they arrive with a cut cable or an improvised repair. The repair group is not committing to make every donation usable. Some items may be useful only as parts, and some may have to be refused. We need a refusal record that gives a practical reason without promising that every rejected item is beyond repair."
+    },
+    {
+      "id": "s000026",
+      "start": 3000,
+      "end": 3120,
+      "text": "Please add a distinction to the incident form. A near miss is worth recording even if nobody was hurt and no equipment was damaged. On the other hand, recording a concern does not establish that somebody was negligent. The form should let the observer describe what they saw and separate that from their proposed explanation. The coordinator can assign follow-up without naming an individual in the monthly public report. If several reports concern the same loose floor mat, that is one underlying issue with several observations, not proof of several different defects. We still need the dates of the observations to see whether the issue continued after a repair."
+    },
+    {
+      "id": "s000027",
+      "start": 3120,
+      "end": 3240,
+      "text": "We've talked about the donor address, but the same separation applies to restrictions on an object. A donor may permit display in the reading room while refusing online publication of a family photograph. That restriction has to follow copies of the image into the publication queue. Cropping a photograph does not automatically remove the restriction, and possession of a print does not tell us who owns every right in it. The public catalogue can say that an image is unavailable online without revealing the donor's private explanation. The archive lead will review ambiguous cases. We are not making a legal determination about ownership at this workshop."
+    },
+    {
+      "id": "s000028",
+      "start": 3240,
+      "end": 3360,
+      "text": "About the noise measurements, we need to record the room condition. A reading taken with an empty room, closed doors and the fan on its lowest setting cannot stand in for a busy class with the ventilation operating normally. Nor should a measurement during one loud repair be used as the average for an entire morning. The proposal is to record several typical conditions and identify the activity for each. The contractor can then explain what their stated performance applies to. We have not set a numerical sound limit here. The teaching team is asking for intelligible speech, including for participants using the portable hearing loop."
+    },
+    {
+      "id": "s000029",
+      "start": 3360,
+      "end": 3480,
+      "text": "There is a separate scheduling problem for volunteers who do both repairs and archive work. The draft roster puts the same person in the workshop and at the scanning table at ten o'clock. Having two skills doesn't let someone supervise two rooms simultaneously. We need a named duty role for each period, plus a substitute who actually agreed to be available. A list of people who once attended training is not a reserve roster. It may be better to leave a scanning slot unstaffed than to claim coverage that doesn't exist. That would affect throughput, and it should be reflected in the grant plan rather than hidden in optimistic hours."
+    },
+    {
+      "id": "s000030",
+      "start": 3480,
+      "end": 3600,
+      "text": "For the floor plan, I want the storage shelves drawn at their actual depth, including the handles that stick into the aisle. The sketch used the cabinet body's dimension and left out the door swing. A nominally wide aisle can become unusable when somebody opens a cupboard or parks the trolley there. The proposed solution is to mark a trolley bay away from the evacuation route and test the layout with the largest item we normally move. This is not permission to block the marked route during deliveries. If an exceptional delivery can't be done safely during opening hours, schedule it when the public room is closed."
+    },
+    {
+      "id": "s000031",
+      "start": 3600,
+      "end": 3720,
+      "text": "Can we clarify the local account recovery again? The second authorized person is a safeguard against somebody simply claiming to be a volunteer. It must not become a permanent requirement for two people to be present every time anyone logs in. Normal logins remain individual. Recovery should create a record of what was reset and by whom, without storing the replacement secret in that record. If the archive lead is unavailable, the committee must have designated an alternate in advance. We haven't yet nominated that alternate. Until the procedure is tested, we should not depend on it as our only response to a locked account."
+    },
+    {
+      "id": "s000032",
+      "start": 3720,
+      "end": 3840,
+      "text": "The reading-room surveyor asked us to leave the damp wall uncovered until the inspection. That changes the timetable: painting it on Friday to make the open day look better would remove useful evidence. We can tidy the adjacent area and put up a temporary explanation, but don't cover the mark with a new display board. The caretaker's account of last winter's gutter overflow remains relevant, yet it is not a confirmed diagnosis of this year's condition. If new moisture appears during the next rain, record the time and weather as well as a photograph. Absence of visible change during one dry week would not disprove an intermittent leak."
+    },
+    {
+      "id": "s000033",
+      "start": 3840,
+      "end": 3960,
+      "text": "For lending returns, the advertised closing time and the return deadline need to be different fields. If the desk closes at noon on Saturday, a borrower should not be told that a staffed inspection is available at twelve fifteen. There could be a drop box for some small hand tools, but we have not approved it and it would not work for the camera kit. Until we test a secure drop-off arrangement, return appointments need an actual person on duty. An overdue reminder should identify the tool and the agreed return time without publishing the borrower's name in a group chat. We are not adding automatic penalty fees at this stage."
+    },
+    {
+      "id": "s000034",
+      "start": 3960,
+      "end": 4080,
+      "text": "The grant officer sent a useful clarification while we were talking. The two-instalment structure is correct, but the first payment is capped at sixty per cent of the awarded grant. It is not sixty per cent of the total project cost. On a maximum award, that would be twenty-eight thousand eight hundred euros initially. This makes the cash gap larger than the treasurer's rough note assumed. We still need to check payment timing after approval; 'eligible for payment' does not promise that money will reach our account that afternoon. Please update the cash-flow assumption and keep the unanswered timing question visible."
+    },
+    {
+      "id": "s000035",
+      "start": 4080,
+      "end": 4200,
+      "text": "On image files, keeping a master and a public derivative is useful, but they must remain linked. If somebody corrects a mistaken accession association, both files need to point to the corrected catalogue record. We should keep a record of the reassociation so an old printed citation can still be resolved. Compression for the public copy must not overwrite the master. The photographer also asked about colour targets: include one in the capture workflow when colour is important, but do not imply that a target makes an uncalibrated monitor accurate. There is a proposed monitor check in the scanning plan; it has not yet been performed."
+    },
+    {
+      "id": "s000036",
+      "start": 4200,
+      "end": 4320,
+      "text": "The local booking register should record a cancellation as a change to the original request, rather than deleting every trace of it. Otherwise we can't distinguish a room that was never requested from one that was reserved and then released. Public availability should update immediately after the coordinator confirms cancellation, but the restricted change record can retain the history according to the agreed retention policy. We do not yet have that policy. Retaining a record for reconciliation is not an excuse to keep personal contact details forever. Please avoid filling an empty retention field with 'permanent' just because the software requires a value."
+    },
+    {
+      "id": "s000037",
+      "start": 4320,
+      "end": 4440,
+      "text": "Someone asked whether the programme could promise to cut household waste by a third. We have no evidence for that figure. We can weigh items brought in, items repaired and items refused, but those categories need care: a repaired toaster might have been kept by its owner anyway, and a refused item may go to another repairer. Weight processed is therefore not the same as waste prevented. We can report the measurements honestly and explain the uncertainty in the environmental benefit. The grant application may describe an intended benefit, but should not state an unmeasured one-third reduction as an achieved outcome."
+    },
+    {
+      "id": "s000038",
+      "start": 4440,
+      "end": 4560,
+      "text": "There is an objection to the proposed volunteer code on the participation forms. One person worried that even an anonymous-looking code might become identifiable if a small group uses distinctive answers. The analyst agreed that a code is not a guarantee of anonymity. We could publish only aggregate counts, with very small categories combined, and keep the raw responses restricted. That still leaves a question about who gets the raw file and for how long. It is not resolved by removing the name column. The plan should state these limits before collecting the first responses, not after someone requests a copy of the data."
+    },
+    {
+      "id": "s000039",
+      "start": 4560,
+      "end": 4680,
+      "text": "I want to bring the equipment and the classes together for this next point. The portable hearing loop needs charging and a functional check before the session, so reserving it until the exact end of a class may leave no preparation time for the next booking. The same applies to the camera batteries, but their charge times are different. We should store preparation time with each equipment type rather than apply one blanket fifteen-minute rule to everything. The fifteen minutes on each side still refers to room setup and clearing. It was never a promise that every device could be made ready in fifteen minutes."
+    },
+    {
+      "id": "s000040",
+      "start": 4680,
+      "end": 4800,
+      "text": "To finish this part, the open day is a demonstration of the proposed activities, not the formal start of the lending service. Visitors may watch a supervised repair and see sample catalogue entries, but they will not take tools home that day. We should use fictional donor details in the demonstration, and sample images whose display permission has actually been checked. The display board must say which spaces are still under survey. We haven't confirmed the demonstration date because it depends on the electrical checks and a usable access route. Printing a date on a draft poster does not make those dependencies disappear."
+    },
+    {
+      "id": "s000041",
+      "start": 4800,
+      "end": 4920,
+      "text": "Before we finish the network section, there is a correction to the offline procedure. Reconciliation must compare changes, not just copy the local register over the supplier's current file. A booking could have been changed by the coordinator from another location while our connection was down. Overwriting that file would destroy the other change. The trial should keep both versions and show a conflict for a human decision, with the original request identifiers intact. An extra database is not automatically needed; the developer thinks a small change journal may be sufficient. That is a design suggestion still to be tested, not a requirement to build a distributed booking platform."
+    },
+    {
+      "id": "s000042",
+      "start": 4920,
+      "end": 5040,
+      "text": "For the exhibition labels, short text and accurate text are not opposing goals, but we need different levels of detail. The wall label can explain the object in a few sentences, while the catalogue retains measurements, provenance and disputed attribution. Removing an objection from the public label does not justify deleting it from the record. Where the uncertainty changes what the visitor is likely to believe, the label needs a brief qualification too. The disputed carpenter photograph is our test example. It should not be labelled confidently as a scene from nineteen thirty-one when the date remains unresolved between the two recorded sources."
+    },
+    {
+      "id": "s000043",
+      "start": 5040,
+      "end": 5160,
+      "text": "We also need a rule for changes made during a class. A tutor might move a table or disable a noisy fan to make an exercise easier. Those temporary changes must not silently become the default arrangement for the next group. At closing, the tutor should report what changed and restore the agreed arrangement where safe. If restoration would hide a defect, leave the affected equipment out of service and report it instead. The checklist should be short enough to use, but it needs the hearing loop, exits and any disabled equipment. Asking people to sign a generic 'everything fine' box would not capture what the next supervisor needs."
+    },
+    {
+      "id": "s000044",
+      "start": 5160,
+      "end": 5280,
+      "text": "A question from the tenants' group is whether people can use the catalogue without becoming borrowers. Yes, those are separate services. Looking at public records in the reading room should not require paying the tool deposit or completing a repair induction. Editing a record is different from reading it, and access to a restricted donor file is different again. We need clear buttons and explanations rather than one 'member' status that unlocks everything. An online visitor can read public material without gaining physical access to the building. Nobody proposed remote control of the workshop machines, and that should not appear as a future feature in the grant application."
+    },
+    {
+      "id": "s000045",
+      "start": 5280,
+      "end": 5400,
+      "text": "The maintenance plan for the hearing loop needs ownership, not just a note that somebody should charge it. The evening-class coordinator can assign a person for each session, but the equipment register needs a named role responsible for recurring checks and replacement batteries. If the person doing a session check finds a fault, they must tell the coordinator before attendees arrive where possible. Borrowing an alternative loop from the library is a possibility, subject to availability; we have not signed an arrangement with the library. Advertising that backup as guaranteed would be misleading. A session may need to be moved or rescheduled if adequate access cannot be provided."
+    },
+    {
+      "id": "s000046",
+      "start": 5400,
+      "end": 5520,
+      "text": "The treasurer wants purchase orders tied to the same project codes as the invoices. If the electrical survey and remedial work are separate orders, they must not both be counted as the full estimated electrical package. A quote is not an invoice, an invoice is not proof of payment, and payment is not evidence that the work was accepted. The funder's completion packet may need all of those at different stages. We should keep the links between them. The accountant suggested a shared folder with a small register, not a new enterprise finance system. No one has authorized recurring software subscription costs for this pilot."
+    },
+    {
+      "id": "s000047",
+      "start": 5520,
+      "end": 5640,
+      "text": "There is a limit to the backup claim we made earlier. The weekly drive in the locked cabinet is in a separate room, but still in the same building. That protects against some failures but not a fire affecting the whole building. The archive lead is considering an encrypted copy kept at another authorized site, but that site and the custody procedure are not agreed. We should not call the current arrangement an off-site backup. Encryption also needs a recovery-key plan; if the only key is on the failed workstation, the backup may be unreadable. The restoration exercise should include access to the required keys without exposing them in the public instructions."
+    },
+    {
+      "id": "s000048",
+      "start": 5640,
+      "end": 5760,
+      "text": "The air-quality discussion needs one more qualification. A record showing no new readings is a communication problem until investigated, not a sequence of repeated measurements proving stability. The software should show 'stale' after a configured interval, but the interval itself hasn't been agreed. We can test that behaviour by disconnecting a sensor during a supervised technical trial, not while pretending the live display still represents the room. Humidity changes can also affect some low-cost sensors' behaviour; we need the supplier's specification for this actual unit. We should not borrow an accuracy figure from another model with a similar product name."
+    },
+    {
+      "id": "s000049",
+      "start": 5760,
+      "end": 5880,
+      "text": "The consent form for interviews should let someone agree to an interview while refusing online publication of their voice. A written quotation and an audio recording may need different permissions. We should record restrictions in a way that editors can see before they prepare an exhibition or website. A participant changing their mind requires a process, but we should not promise that printed copies already distributed can be recalled. The interviewer must explain that practical limit in ordinary language. There is no plan to use the recordings to identify speakers automatically, and the donor contact table should not become an interview-transcription training dataset."
+    },
+    {
+      "id": "s000050",
+      "start": 5880,
+      "end": 6000,
+      "text": "Looking at the repair statistics again, we should record why an item was not repaired. Lack of a spare part, lack of time, and an unsafe condition have different implications for planning. It may be reasonable to invite a person back once a part arrives, but that is not a successful repair on the first visit. A repaired item returning with the same fault should be linked to the earlier visit when the owner agrees, without counting the earlier attempt twice as a lasting success. The register is not a warranty system. Volunteers should explain the scope of what they checked and avoid promises about future reliability that they cannot support."
+    },
+    {
+      "id": "s000051",
+      "start": 6000,
+      "end": 6120,
+      "text": "For class cancellations, the tutor and the room coordinator need different notifications. A tutor may know that a class won't run before the room has been released for another group. Participants should get a clear cancellation message, but the booking record must still show who confirmed the release and when. If the cancellation affects someone who booked transport or an interpreter, simply sending the standard bulk email may not be enough. The coordinator needs an escalation path. This is a proposed service process, not a commitment that the pilot will reimburse every external cost. We haven't set a reimbursement policy or budget."
+    },
+    {
+      "id": "s000052",
+      "start": 6120,
+      "end": 6240,
+      "text": "The donated laptops have another constraint besides battery life. Some cannot receive current security updates using their existing operating system. We should not put them on the public network simply because the battery lasts two hours. Reusing an installed system with unknown ownership or a stranger's old files is also unacceptable. The technical lead must assess a clean, authorized configuration and the licence for any software retained. We are discussing this as an eligibility check for donated devices, not approving downloads during this meeting. A device unsuitable for public use might still be useful as an unplugged demonstration unit after its data is appropriately handled."
+    },
+    {
+      "id": "s000053",
+      "start": 6240,
+      "end": 6360,
+      "text": "The building contractor suggested doing the painting and shelf installation as one discounted package. That may save mobilization cost, but it conflicts with leaving the damp wall visible for the survey. We should ask for a staged offer rather than treating the discount as a reason to ignore the dependency. If the discount disappears when the work is staged, show the extra cost transparently. The programme lead would rather delay a decorative finish than lose evidence of a building problem. That is a preference stated in this discussion, not permission to delay every part of the project indefinitely or to exceed the grant cap."
+    },
+    {
+      "id": "s000054",
+      "start": 6360,
+      "end": 6480,
+      "text": "We should document what the public catalogue does when two records seem to describe the same item. Similar titles are not enough to merge them: two identical-looking postcards may be separate physical objects. A duplicate record for one accession is different from two accessions with the same description. Before merging, a reviewer should inspect the identifiers, images and acquisition notes. Preserve an alias or redirect from the retired record so old references work. If the uncertainty cannot be resolved, mark the relationship as possible duplication and keep both. Automatic merging based on title would create more work if we later had to disentangle the provenance."
+    },
+    {
+      "id": "s000055",
+      "start": 6480,
+      "end": 6600,
+      "text": "The consultation also raised the cost of getting to the site. Free entry is not the same as a cost-free visit if somebody pays for transport or needs support to attend. The programme can describe entry as free, but should not imply that every practical barrier has been removed. The tenants' group proposed a small travel-support fund. That proposal competes with the unapproved staff-cover estimate, and neither has a confirmed allocation. We should list the alternatives in the budget discussion rather than quietly deducting one from the equipment ceiling. The committee asked for a costed option, not an immediate commitment to pay individual claims."
+    },
+    {
+      "id": "s000056",
+      "start": 6600,
+      "end": 6720,
+      "text": "For the demonstration, the archive volunteers want to show an example of a correction. That could be valuable: display the original uncertain attribution and the later evidence beside the revised wording. Make clear which parts are original source statements and which are an editor's reconstruction. If a visitor suggests a correction, record it as a contribution awaiting review, not as verified fact simply because it was typed into the catalogue. The reviewer may accept the wording while still leaving the attribution uncertain. The aim is to make the reasoning visible without turning a short public label into a full research dossier."
+    },
+    {
+      "id": "s000057",
+      "start": 6720,
+      "end": 6840,
+      "text": "I need to correct something about the Wednesday opening. The first proposed Wednesday is a public holiday, so the four-week pilot cannot simply mean four identical Wednesday sessions. The coordinator should publish actual dates and count the sessions delivered. Cancelling one Wednesday does not automatically add an extra Saturday; volunteer availability must be checked. For evaluation, record which planned sessions happened, which were cancelled and why. If the opening pattern changes midway, compare attendance with that change in mind. We should not attribute every increase in attendance to publicity if we also changed the hours people could visit."
+    },
+    {
+      "id": "s000058",
+      "start": 6840,
+      "end": 6960,
+      "text": "Before the final action list, can we return to the lowest-price question? We now know that one ventilation supplier's quote expires in fourteen days, but that deadline does not remove the need for comparable scope and the building checks. A supplier offering to hold the price if we pay a deposit is asking for a financial commitment. The feasibility authorization does not automatically include that commitment. The treasurer needs the committee's decision before paying anything beyond the authorized study costs. There is no consensus today on whether the apparent saving justifies the deposit risk, and the notes should not present the proposal as a selected purchase."
+    },
+    {
+      "id": "s000059",
+      "start": 6960,
+      "end": 7080,
+      "text": "Here are the actions that do have owners. The archive lead will draft the permissions and account-recovery procedures. The coordinator will reconcile the room and equipment roster and propose actual opening dates. The treasurer will revise the cash-flow schedule using the sixty-per-cent first instalment and flag uncertain eligible costs. The surveyor, rather than a volunteer, will assess the damp wall. We deliberately have not assigned the grant's final approval to any of these people; it remains a committee decision. The action list should show missing deadlines as missing, rather than invent Friday as a common deadline for everything."
+    },
+    {
+      "id": "s000060",
+      "start": 7080,
+      "end": 7200,
+      "text": "Last point, and then we really can stop. Approval to prepare this pilot is not approval for public opening. Before an opening decision, the committee wants the fixed-installation checks, a usable access route, tested catalogue recovery and clear staffing for the advertised sessions. The proposed deposit exception list and booking conflict process also need to be ready if those services are offered. We can still demonstrate a narrower set of activities if the committee explicitly approves that narrower scope. Do not silently drop a condition and call the whole programme ready. Several people remain optimistic, but optimism is not a completed inspection or an agreed opening date."
+    }
+  ],
+  "sha256": "08a98dfb6326eada31d0c5c851395d4e6e7c2cb86a601197e717c2610e464c18"
+}

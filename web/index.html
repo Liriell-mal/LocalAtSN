@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAtSN · Audio to Structured Notes</title><link rel="stylesheet" href="/style.css"><script src="/editor.js" defer></script><script src="/app.js" defer></script></head>
+<body>
+<aside class="rail"><a class="brand" href="/" aria-label="LocalAtSN home"><span class="brand-icon">a</span><span>LocalAtSN<small>Audio to Structured Notes</small></span></a>
+<button id="new-job" class="primary wide">New recording</button>
+<div class="rail-title">Current &amp; retained jobs</div><div id="jobs" class="job-list"></div>
+<div class="rail-footer"><strong>Private by design</strong><p>Processing runs on this computer. Working files remain until you clean up the job. History is off by default.</p><button id="stop-server" class="subtle">Stop application</button><small>Candidate 0.1.0rc1 · Human qualification pending</small></div></aside>
+<main>
+<header class="topbar"><span>Your local workspace</span><span class="local-label">Local processing</span></header>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section id="welcome"><div class="eyebrow">EVERY DETAIL MATTERS</div><h1>From recording<br>to a structured record.</h1><p class="lead">Keep the ideas, examples and nuances. Organize your recording into detailed notes with references back to the source.</p>
+<form id="upload-form" class="card upload-card"><h2>Start with your recording</h2><label class="file-zone" for="file"><span class="upload-icon" aria-hidden="true">＋</span><strong id="file-label">Choose an audio or video file</strong><span>WAV, MP3, M4A, MP4, MOV or MKV · Up to 5 hours</span><input id="file" name="file" type="file" accept=".wav,.mp3,.m4a,.mp4,.mov,.mkv,.json" required><small>Canonical transcript JSON is also supported.</small></label>
+<fieldset><legend>Choose your workflow</legend><div class="mode-grid"><label class="mode"><input type="radio" name="mode" value="automatic" checked><strong>Automatic</strong><span>Transcribe, organize and export.</span></label><label class="mode"><input type="radio" name="mode" value="supervised"><strong>Review first</strong><span>Correct the transcript before notes.</span></label><label class="mode"><input type="radio" name="mode" value="transcription"><strong>Transcript only</strong><span>A full timestamped transcript.</span></label></div></fieldset>
+<div class="field-row"><label>Recording language<select id="language"><option value="auto">Detect automatically</option><option value="en">English</option><option value="fr">French</option></select></label><label>Local notes model<select id="model"></select></label></div>
+<label class="check"><input type="checkbox" id="history"> Keep this job in local history</label><p class="help">Notes keep the source language. No translation or speaker identification is added.</p>
+<div class="card-footer"><span id="runtime-status">Checking local components…</span><button type="submit" id="start" class="primary">Start processing</button></div></form>
+<div class="principles"><div><strong>Source preserved</strong><p>Original wording stays attached to every theme.</p></div><div><strong>Review stays in your hands</strong><p>Correct first, or inspect the draft when it is ready.</p></div><div><strong>Two independent exports</strong><p>Download the transcript and structured notes separately.</p></div></div></section>
+<section id="workspace" hidden><div class="workspace-heading"><div><div class="eyebrow">RECORDING WORKSPACE</div><h1 id="job-title"></h1></div><span id="job-status" class="badge"></span></div>
+<div class="card progress-card"><div><strong id="stage"></strong><span id="timing"></span></div><progress id="progress" max="100" value="0" aria-label="Processing progress"></progress><p id="job-help" class="help"></p><div class="actions"><button id="cancel" class="secondary" hidden>Cancel processing</button><button id="retry" class="primary" hidden>Generate notes</button><button id="retry-pdfs" class="secondary" hidden>Regenerate PDFs</button></div></div>
+<div class="tabs" role="tablist" aria-label="Recording documents"><button role="tab" aria-selected="true" id="transcript-tab">Transcript</button><button role="tab" aria-selected="false" id="notes-tab">Structured notes</button><button role="tab" aria-selected="false" id="exports-tab">Exports &amp; storage</button></div>
+<section id="transcript-panel" role="tabpanel" aria-labelledby="transcript-tab"><div class="panel-intro"><div><h2>Full transcript</h2><p id="revision" class="help"></p></div><button id="save" class="primary" hidden>Validate transcript &amp; save corrections</button></div><audio id="player" controls preload="none" hidden></audio><p id="playback-help" class="help" hidden>Play a source segment using its timestamp. Playback support depends on your browser's media codecs.</p><label class="search-label" for="search">Find a passage</label><input id="search" type="search" placeholder="Search transcript…"><div id="segments"></div><div class="pagination"><button id="previous" class="secondary">Previous</button><span id="page"></span><button id="next" class="secondary">Next</button></div></section>
+<section id="notes-panel" role="tabpanel" aria-labelledby="notes-tab" hidden><div class="panel-intro"><div><h2>Detailed structured notes</h2><p class="help">Edit any heading or passage. Changes autosave locally; the AI original remains separate. These are recorded claims, not independently verified facts.</p></div></div>
+<div id="notes-controls" hidden>
+<div class="notes-version-actions">
+<button id="notes-original" class="primary">View AI Original</button>
+<button id="notes-recover" hidden class="secondary">Recover previous edits</button>
+<button id="notes-reload" class="subtle">Reload Saved</button>
+<details id="notes-more"><summary>More actions</summary>
+<p class="help">Restore replaces your draft with AI notes. Only the most recent pre-restore draft is kept for recovery.</p>
+<button id="notes-restore" class="danger">Restore AI Notes</button></details>
+</div>
+<div id="notes-toolbar" class="notes-toolbar" role="toolbar" aria-label="Document formatting">
+<label class="format-label">Go to section<select id="notes-jump"></select></label>
+<button id="notes-undo" title="Undo (Ctrl+Z)">Undo</button><button id="notes-redo" title="Redo (Ctrl+Y)">Redo</button>
+<label class="format-label">Block format<select id="notes-format"><option value="paragraph">Paragraph</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="bullet">Bullet list</option><option value="number">Numbered list</option></select></label>
+<button id="notes-bold" title="Select text, then bold (Ctrl+B)"><strong>Bold</strong></button><button id="notes-italic" title="Select text, then italics (Ctrl+I)"><em>Italics</em></button>
+<button id="notes-add">Add paragraph</button><button id="notes-up">Move up</button><button id="notes-down">Move down</button><button id="notes-remove">Remove block</button><button id="notes-section" title="Select a heading to remove its section">Remove section</button></div>
+<div class="notes-save-bar"><span id="notes-save-state" role="status" aria-live="polite"></span><button id="notes-save" class="secondary">Save now</button><button id="notes-preview-button" class="primary">Update PDF preview</button></div>
+<p id="notes-coverage" class="help"></p><p class="help">Select text for bold or italics. Enter adds a paragraph; Backspace at its start joins the preceding block. Undo/redo is available in this tab. Paste inserts plain text.</p>
+</div><div id="notes-content" class="notes-document"></div>
+<section id="notes-preview-panel" class="notes-preview" aria-label="Saved notes PDF preview" hidden><div class="notes-save-bar"><h3>Saved document preview</h3><a id="notes-preview-open" target="_blank" rel="noopener">Open PDF in a new tab</a><button id="notes-close-preview" class="secondary">Close preview</button></div><p class="help">If your browser cannot display the preview here, open the PDF in a new tab.</p><iframe id="notes-preview-frame" title="Structured notes PDF preview"></iframe></section></section>
+<section id="exports-panel" role="tabpanel" aria-labelledby="exports-tab" hidden><h2>Your exports</h2><p>Download each file you need. Notes are saved before download. Empty blocks and sections are skipped.</p><div id="downloads" class="download-grid"></div><div class="card storage-card"><h3>Local storage</h3><label class="check"><input id="keep-history" type="checkbox"> Keep this job in local history</label><p>Confirm exports after saving your files. History ON keeps this job. History OFF removes it.</p>
+<button id="cleanup" class="secondary">Confirm exports</button>
+<p>Delete removes this job even when history is on.</p>
+<button id="delete" class="danger">Delete job and working files</button>
+<p class="help">Both actions leave other jobs, original media and downloaded files untouched.</p></div></section>
+</section></main>
+</body></html>
