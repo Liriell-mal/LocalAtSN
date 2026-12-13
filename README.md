@@ -13,9 +13,10 @@ qualification is incomplete. This is not a production-readiness claim, a guarant
 of semantic fidelity, or qualification for sensitive clinical use. Architecture
 and features are frozen; maintenance is limited to actual defects.
 
-Independent Claude Code review is complete: **GO WITH CONDITIONS** for a public
-MIT pre-release. The owner has authorized publication after the required final
-verification. See [status](STATUS.md) and [evaluation](EVALUATION.md).
+The earlier independent review covered candidate `7b5506f`. A subsequent PyAV
+dependency correction is being prepared and requires focused independent review.
+**Publication is on hold**, including native runtime approval and qualification.
+See [status](STATUS.md) and [evaluation](EVALUATION.md).
 
 ## Features
 

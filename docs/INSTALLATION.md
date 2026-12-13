@@ -16,6 +16,11 @@ The dense notes workload nearly filled the measured system RAM.
    [runtime setup guide at that revision](https://github.com/Liriell-mal/LocalASR/blob/12f6cce75c77ed930f47f6a6686763db276bbc34/docs/PUBLIC_REPRODUCIBILITY.md).
    Prepare and review its separate dependency/model inventory and runtime approval.
    A Git checkout alone does not provide ASR/PDF dependencies or weights.
+   That historical revision pins PyAV 18.1.0, now withdrawn. For the maintenance
+   candidate, use the reviewed LocalASR dependency correction with `av==18.1.1`
+   and its exact wheel hash in [dependencies](DEPENDENCIES.md). The correction
+   is currently local and unqualified for native execution; do not treat the
+   historical guide or old approval as authorization to install or run it.
 3. Keep LocalASR and LocalAtSN as sibling directories, or set `localasr` in
    LocalAtSN's ignored `local.json`. LocalASR must provide
    `runtime/independent/local.json`, `inventory.json` and its own approved runtime.
@@ -90,5 +95,6 @@ requires input size plus 3 GiB but cannot guarantee enough space for every stage
 
 After setup, test with invented non-sensitive material, then repeat disconnected
 from the internet. This release's owner acceptance applies to the owner's setup,
-not every installation. No fresh setup, download or hardware benchmark was done
-as part of publication preparation.
+not every installation. The PyAV correction acquired one official wheel and
+prepared an isolated runtime; native qualification is pending. No clean-machine
+installation or new hardware benchmark has been completed.

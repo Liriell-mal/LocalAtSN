@@ -1,13 +1,15 @@
-# Historical external dependency inventory
+# External dependency baseline and maintenance candidate
 
 All entries are separately installed and **not bundled**. This is a sanitized
 record of existing distribution metadata, not an installation lock, provenance
 certification or complete native-binary license audit. See [third-party rights](THIRD_PARTY.md).
+The table preserves the historical baseline except the explicitly marked PyAV
+maintenance candidate. The active owner runtime has not yet been replaced.
 
 | Distribution | Observed version | Declared license (installed metadata) |
 | --- | --- | --- |
 | anyio | 4.14.2 | MIT |
-| av | 18.1.0 | BSD-3-Clause |
+| av | 18.1.1 candidate; historical baseline 18.1.0 | BSD-3-Clause; bundled native libraries have separate terms |
 | certifi | 2026.7.22 | MPL-2.0 |
 | charset-normalizer | 3.5.1 | MIT |
 | click | 8.4.2 | BSD-3-Clause |
@@ -38,3 +40,19 @@ are additional external components described in THIRD_PARTY.md. PyAV may include
 FFmpeg/codecs with separate build-dependent terms. A clean dependency resolver
 may also require hf-xet and setuptools; historical import exclusions are not
 permission to omit declared dependencies from a new installation.
+
+## PyAV correction
+
+PyAV 18.1.0 was withdrawn by its publisher. The selected official corrected wheel
+is `av-18.1.1-cp311-abi3-win_amd64.whl`, SHA-256
+`2f93f859e0705abe2958889ef08699db44a3ff11964e1bbe2a6beb95a680e248`.
+See [official metadata](https://pypi.org/project/av/18.1.1/) and
+[upstream release](https://github.com/PyAV-Org/PyAV/releases/tag/v18.1.1).
+Only PyAV and the native components inside its wheel change. No other dependency
+upgrade is included. Python >=3.11 and faster-whisper 1.2.1's `av>=11` requirement
+accept the selected version statically. Native qualification remains pending.
+
+The acquired wheel matches its published hash and RECORD; all 72 native files
+are unsigned Authenticode. The isolated runtime needs its own explicit approval,
+including any accepted signature exception. Do not reuse the baseline approval.
+These binaries, inventories, local paths and approval files are not redistributed.

@@ -14,11 +14,13 @@ Private recordings, transcripts, notes and exports were not accessed to substant
 it and are not included. Functional acceptance supersedes the earlier pending
 functional/offline status; it does not establish formal semantic qualification.
 
-Independent Claude Code review of candidate `7b5506f` is complete:
-**GO WITH CONDITIONS** for a public MIT pre-release. The owner authorizes publication
-after the required final verification. The review remains applicable only to the
-authorized publication-status wording changes in four documentation files;
-any other change requires another independent review.
+Independent Claude Code review of candidate `7b5506f` was **GO WITH CONDITIONS**.
+Subsequent dependency maintenance replaces the planned PyAV 18.1.0 pin with
+18.1.1 and requires focused independent review before any publication. The
+official wheel hash and RECORD match; its 72 native files lack Authenticode
+signatures. Isolated native execution approval and normal functional qualification
+are pending. No new native binary, inference or semantic benchmark has run for
+this correction. Historical results below remain historical.
 
 ## Historical measured configuration
 
@@ -115,4 +117,5 @@ Test output is written to ignored `work/`. See [testing](docs/TESTING.md).
 | Dense natural five-hour ASR/notes | Unqualified |
 | Clean-machine LocalAtSN installation | Not qualified by this publication preparation |
 | Security or clinical certification | Not claimed |
-| Independent final publication review | Completed: GO WITH CONDITIONS; owner authorizes publication after final verification |
+| Independent final publication review | Earlier candidate reviewed; new PyAV correction awaits focused review |
+| PyAV 18.1.1 dependency correction | Official wheel statically verified; isolated execution approval and native functional tests pending |

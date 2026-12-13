@@ -53,7 +53,7 @@ recordings to a public issue. Reproduce defects with invented material.
 
 ## Publication checks and limits
 
-The candidate is built from an explicit source allowlist, with a new one-commit
+The candidate is built from an explicit source allowlist, with separate source-only
 history. Files and commit metadata are checked for credentials, personal paths,
 private configuration, generated documents, binaries, model/font/runtime assets
 and Git links/submodules. No automated scan proves absence of every possible secret;
@@ -63,6 +63,16 @@ The 113-test standard-library suite includes origin/Host/token enforcement,
 traversal and malformed input rejection, external Python network denial, tampered
 source/reference checks, stale exports and bounded cleanup. It does not certify
 native dependencies, resistance to every malformed codec, or clinical suitability.
-No additional runtime downloads, native execution or GPU benchmarks were required
-for these publication checks. Dependencies remain separately installed/licensed;
-this review is not a blanket vulnerability certification of those installations.
+The dependency correction subsequently acquired the official PyAV 18.1.1 wheel
+and statically checked its hash, RECORD and signatures. Native execution approval
+and qualification remain pending; no GPU benchmark was added. Dependencies remain
+separately installed/licensed; this review is not a blanket vulnerability
+certification of those installations.
+
+A bounded registry/advisory check also returned notices for certifi, filelock,
+Pillow and setuptools. Static review found no corresponding use of remote TLS,
+shared filelock locks, untrusted Pillow images/PDF append, or legacy setuptools
+wheel installation in the current offline app path. This is a scope assessment,
+not a claim that those distributions are unaffected. No speculative upgrades
+are included; independent review must consider the assessment and any future
+online acquisition or expanded input functionality separately.

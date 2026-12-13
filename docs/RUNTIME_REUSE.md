@@ -4,6 +4,13 @@ The app uses only standard-library Python. ASR and PDF stages run in the separat
 LocalASR runtime, preserving its inventory and reviewed-import controls. This
 source release does not contain that runtime, its approval, or a portable venv.
 
+The current dependency maintenance candidate uses PyAV 18.1.1. The baseline
+approval for 18.1.0 does not cover its new DLL/PYD files or isolated copied paths.
+Complete static artifact checks, obtain the explicit required signature exception,
+then run normal synthetic qualification before preparing a replacement. Preserve
+the previous runtime and its matching configuration/inventory/approval together
+for rollback. No active runtime has yet been replaced by this correction.
+
 First complete LocalASR's own runtime setup and approval. The integration expects
 `runtime/independent/local.json` (including `python`), `inventory.json`, and the
 LocalASR security checks. The bridge must use the exact configured interpreter.
