@@ -1,13 +1,12 @@
 # Experimental publication candidate
 
-Version: **0.1.0rc3** (proposed Git tag `v0.1.0rc3`). License: MIT for original
-LocalAtSN source and original synthetic fixtures. Intended repository name:
-**LocalAtSN**, public visibility, when release is authorized after review.
+Version: **0.1.0rc3** (Git tag `v0.1.0rc3`). License: MIT for original
+LocalAtSN source and original synthetic fixtures. Repository name:
+**LocalAtSN**, public visibility authorized by the owner after review.
 
-**Not published or pushed.** The owner's latest instruction requires independent
-Claude Code review of the final publication candidate before release. This is
-distinct from the completed owner functional acceptance and incomplete semantic
-qualification. No remote or publication automation is configured in this candidate.
+**Independent Claude Code review completed: GO WITH CONDITIONS.** The owner
+authorizes publication after final verification. This review is distinct from
+the completed owner functional acceptance and incomplete semantic qualification.
 
 ## Candidate contents
 
@@ -28,16 +27,18 @@ Test packaging extracts pure helpers, directs results to ignored working storage
 and replaces one generated-output dependency with a hand-authored compatibility
 fixture. Public documentation distinguishes reported acceptance from qualification.
 
-## Review gate
+## Completed review and publication conditions
 
-The local review handoff outside this repository identifies the exact candidate
-commit/tree and every publication path with size, Git blob ID and SHA-256. Review
-that committed tree and its one-commit history, the license/notice inventory,
-source equivalence, test results, privacy exclusions and unresolved limitations.
-Any changed candidate must have its inventory regenerated and review updated.
+The independent review covers candidate `7b5506fe229b28186fe14fc768075912b812870c`
+and its source-only history. The final publication inventory remains outside this
+repository and identifies every path with size, Git blob ID and SHA-256. Only
+publication-status wording changes in README.md, STATUS.md, EVALUATION.md and
+docs/RELEASE.md are authorized under that review, followed by 113 regression tests,
+official license verification and a regenerated inventory. Any other change
+requires another independent review.
 
 Do not push the development repository, any rollback/private branch, or unreviewed
-history. After the required review and release authorization, publish only the
-reviewed candidate branch and version. Mark the GitHub release **pre-release**;
+history. Publish only the verified candidate repository's main branch and version
+under the owner's final authorization. Mark the GitHub release **pre-release**;
 do not describe it as clinically validated, production-ready or semantically
-guaranteed. This document does not itself authorize a push.
+guaranteed.

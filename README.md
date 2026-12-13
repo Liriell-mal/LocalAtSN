@@ -13,8 +13,9 @@ qualification is incomplete. This is not a production-readiness claim, a guarant
 of semantic fidelity, or qualification for sensitive clinical use. Architecture
 and features are frozen; maintenance is limited to actual defects.
 
-Publication is currently on hold pending an independent Claude Code review of
-the exact candidate. See [status](STATUS.md) and [evaluation](EVALUATION.md).
+Independent Claude Code review is complete: **GO WITH CONDITIONS** for a public
+MIT pre-release. The owner has authorized publication after the required final
+verification. See [status](STATUS.md) and [evaluation](EVALUATION.md).
 
 ## Features
 

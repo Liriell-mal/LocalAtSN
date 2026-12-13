@@ -14,8 +14,11 @@ Private recordings, transcripts, notes and exports were not accessed to substant
 it and are not included. Functional acceptance supersedes the earlier pending
 functional/offline status; it does not establish formal semantic qualification.
 
-Independent Claude Code review of this final publication candidate is mandatory
-and remains pending. The candidate has not been published or pushed.
+Independent Claude Code review of candidate `7b5506f` is complete:
+**GO WITH CONDITIONS** for a public MIT pre-release. The owner authorizes publication
+after the required final verification. The review remains applicable only to the
+authorized publication-status wording changes in four documentation files;
+any other change requires another independent review.
 
 ## Historical measured configuration
 
@@ -112,4 +115,4 @@ Test output is written to ignored `work/`. See [testing](docs/TESTING.md).
 | Dense natural five-hour ASR/notes | Unqualified |
 | Clean-machine LocalAtSN installation | Not qualified by this publication preparation |
 | Security or clinical certification | Not claimed |
-| Independent final publication review | Pending Claude Code review; no push or release permitted yet |
+| Independent final publication review | Completed: GO WITH CONDITIONS; owner authorizes publication after final verification |
