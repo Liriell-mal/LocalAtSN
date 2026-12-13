@@ -4,11 +4,13 @@ Version: **0.1.0rc3** (Git tag `v0.1.0rc3`). License: MIT for original
 LocalAtSN source and original synthetic fixtures. Repository name:
 **LocalAtSN**, public visibility authorized by the owner after review.
 
-**Publication held for focused independent review and separate authorization.**
-The earlier Claude Code verdict was GO WITH CONDITIONS for `7b5506f`; it does not
-cover the new PyAV 18.1.1 correction. Acquisition/static verification, exact-runtime
-approval and targeted native functional qualification are complete. No active
-runtime replacement or publication is authorized by the qualification grant.
+**Focused review completed; publication awaits final owner authorization.**
+The owner reports Claude Code **GO WITH CONDITIONS** for the focused correction
+review of `95ce907db8a1bb6ae8d532733fa381da4294a8ef`, following the earlier review
+of `7b5506f`. Acquisition/static verification, exact-runtime qualification approval
+and targeted native tests are complete. The documentation and switch/rollback
+preparation conditions are addressed; no active-runtime replacement or publication
+is authorized by the qualification grant.
 Owner functional acceptance and incomplete semantic qualification remain distinct.
 
 ## Candidate contents
@@ -33,14 +35,29 @@ fixture. Public documentation distinguishes reported acceptance from qualificati
 
 ## Completed review and publication conditions
 
-The earlier independent review covers candidate
-`7b5506fe229b28186fe14fc768075912b812870c` and its source-only history. The new
-dependency correction requires its own focused review. Its publication inventory
-must remain outside this repository and identify every path with size, Git blob
-ID and SHA-256. Normal WAV/MP3/MP4/MOV decoding, timestamp/transcription integrity,
-LocalASR/LocalAtSN integration and relevant regressions must pass using the exact
-approved isolated runtime. No vulnerability reproduction, exploit testing,
-architecture change, feature or semantic benchmark is part of this maintenance.
+The completed focused review supplements the original source-only history review.
+Only its authorized documentation conditions are applied afterward; application
+code, dependency versions and semantic thresholds remain unchanged. Rerun the
+standard suites and regenerate the external inventory with every path, size, Git
+blob ID and SHA-256 for the exact final commit. Existing normal-media/native
+qualification remains evidence for the unchanged runtime, not a deployment smoke
+test. No vulnerability reproduction, exploit testing, architecture change, feature
+or semantic benchmark is part of this maintenance.
+
+Publication order under the owner's separate final approvals:
+
+1. Recheck LocalASR upstream main against its reviewed baseline, then publish only
+   the corrected source commit identified in [installation](INSTALLATION.md).
+   Verify that commit and its corrected runtime guide are publicly reachable.
+2. Verify this candidate's final inventory and publish LocalAtSN main at its exact
+   approved commit. Create `v0.1.0rc3` as a GitHub **pre-release** and verify its
+   commit, public visibility, MIT notice and source-only contents.
+
+Everyday runtime use needs its own exact-inventory approval and the private
+switch/rollback procedure, including post-switch transcription, transcript PDF
+and notes export smoke tests. Neither publication nor the qualification-only grant
+implicitly authorizes everyday use. All migration files and evidence stay outside
+the public repositories.
 
 Do not push the development repository, any rollback/private branch, or unreviewed
 history. Publish only the verified candidate repository's main branch and version

@@ -57,7 +57,8 @@ The candidate is built from an explicit source allowlist, with separate source-o
 history. Files and commit metadata are checked for credentials, personal paths,
 private configuration, generated documents, binaries, model/font/runtime assets
 and Git links/submodules. No automated scan proves absence of every possible secret;
-independent review of the exact tree remains required.
+the owner reports completed focused independent review with GO WITH CONDITIONS.
+Final publication still requires the owner's exact-candidate approval.
 
 The 113-test standard-library suite includes origin/Host/token enforcement,
 traversal and malformed input rejection, external Python network denial, tampered
@@ -76,5 +77,8 @@ Pillow and setuptools. Static review found no corresponding use of remote TLS,
 shared filelock locks, untrusted Pillow images/PDF append, or legacy setuptools
 wheel installation in the current offline app path. This is a scope assessment,
 not a claim that those distributions are unaffected. No speculative upgrades
-are included; independent review must consider the assessment and any future
-online acquisition or expanded input functionality separately.
+are included. The focused review is complete, with residual applicability limits
+retained. Future online acquisition or expanded input functionality needs separate
+assessment; use separately approved download tooling and trusted TLS, never this
+runtime's affected certifi or disabled certificate validation. See the corrected
+LocalASR guide linked from [installation](INSTALLATION.md).

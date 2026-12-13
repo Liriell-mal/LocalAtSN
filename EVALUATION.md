@@ -16,7 +16,8 @@ functional/offline status; it does not establish formal semantic qualification.
 
 Independent Claude Code review of candidate `7b5506f` was **GO WITH CONDITIONS**.
 Subsequent dependency maintenance replaces the planned PyAV 18.1.0 pin with
-18.1.1 and requires focused independent review before any publication. The
+18.1.1. The owner reports that Claude Code completed focused review of candidate
+`95ce907db8a1bb6ae8d532733fa381da4294a8ef` with **GO WITH CONDITIONS**. The
 official wheel hash and RECORD match; its 72 native files lack Authenticode
 signatures. The owner explicitly approved the exact exception and subsequently
 withdrew the additional OS filesystem-isolation requirement. Targeted isolated
@@ -141,5 +142,5 @@ Test output is written to ignored `work/`. See [testing](docs/TESTING.md).
 | Dense natural five-hour ASR/notes | Unqualified |
 | Clean-machine LocalAtSN installation | Not qualified by this publication preparation |
 | Security or clinical certification | Not claimed |
-| Independent final publication review | Earlier candidate reviewed; new PyAV correction awaits focused review |
-| PyAV 18.1.1 dependency correction | Exact artifacts approved; targeted isolated functional checks pass; focused review and activation approval pending |
+| Independent final publication review | Owner reports focused Claude Code GO WITH CONDITIONS; documentation/preparation conditions addressed; final publication approval pending |
+| PyAV 18.1.1 dependency correction | Exact qualification artifacts approved; targeted checks pass; everyday-use approval and post-switch smoke tests pending |

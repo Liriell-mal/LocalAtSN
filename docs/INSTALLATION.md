@@ -10,19 +10,21 @@ The dense notes workload nearly filled the measured system RAM.
 
 1. Obtain Python from the [Python Software Foundation](https://www.python.org/).
    Use an installation whose origin and integrity you trust. No installer is included.
-2. Obtain LocalASR from its [canonical repository](https://github.com/Liriell-mal/LocalASR).
-   The integration source was compared to revision
-   `12f6cce75c77ed930f47f6a6686763db276bbc34`. Follow its
-   [runtime setup guide at that revision](https://github.com/Liriell-mal/LocalASR/blob/12f6cce75c77ed930f47f6a6686763db276bbc34/docs/PUBLIC_REPRODUCIBILITY.md).
-   Prepare and review its separate dependency/model inventory and runtime approval.
-   A Git checkout alone does not provide ASR/PDF dependencies or weights.
-   That historical revision pins PyAV 18.1.0, now withdrawn. For the maintenance
-   candidate, use the reviewed LocalASR dependency correction with `av==18.1.1`
-   and its exact wheel hash in [dependencies](DEPENDENCIES.md). The correction
-   has passed targeted isolated functional qualification. Its exact local commit is
-   `b69b23b880b11d9a04d919e95a3d51d186de6db9`; it has not been pushed and awaits
-   focused review. Do not treat the historical guide or old approval as authorization
-   to install or run changed files on another machine.
+2. Obtain the corrected LocalASR source from its
+   [canonical repository](https://github.com/Liriell-mal/LocalASR).
+   Required correction commit: `590f39d384f84f4f9dcff5fe29d257a9022f0a54`.
+   Follow the [runtime setup guide at that exact commit](https://github.com/Liriell-mal/LocalASR/blob/590f39d384f84f4f9dcff5fe29d257a9022f0a54/docs/PUBLIC_REPRODUCIBILITY.md),
+   including its valid `requirements.txt` / `requirements-lock.txt`, PyAV
+   `18.1.1` wheel hash, remaining advisories and separate download precautions.
+   The owner reports completed Claude Code focused review with GO WITH CONDITIONS.
+   This LocalAtSN candidate must not be published until that corrected LocalASR
+   commit and guide are publicly reachable. It is local-only during preparation.
+   Prepare and review the separate dependency/model inventory and runtime approval;
+   a Git checkout alone provides neither dependencies nor model weights.
+   The historical `12f6cce` baseline pins withdrawn PyAV 18.1.0; do not install it.
+   Targeted isolated qualification is complete, but clean-machine installation
+   remains unqualified. The owner's qualification grant is not everyday-use
+   authorization and is not transferable to another installation.
 3. Keep LocalASR and LocalAtSN as sibling directories, or set `localasr` in
    LocalAtSN's ignored `local.json`. LocalASR must provide
    `runtime/independent/local.json`, `inventory.json` and its own approved runtime.

@@ -1,6 +1,6 @@
 # LocalAtSN status — 2026-12-13
 
-**0.1.0rc3 — experimental MIT candidate; dependency correction awaits focused review.**
+**0.1.0rc3 — experimental MIT candidate; focused review completed, final approval pending.**
 
 - **GO for supervised personal use.** The owner reports successful real-world
   functional acceptance, including operation with the internet disconnected.
@@ -10,7 +10,9 @@
 - No guaranteed semantic fidelity, production readiness, clinical validation or
   qualification for sensitive clinical use is claimed. Human review remains necessary.
 - Independent Claude Code review of candidate `7b5506f` was **GO WITH CONDITIONS**.
-  The new PyAV correction is outside that review and requires a focused review.
+  The owner reports the same verdict for the focused PyAV correction review of
+  `95ce907db8a1bb6ae8d532733fa381da4294a8ef`. Follow-up changes implement only its
+  documentation and deployment/publication preparation conditions.
 - PyAV 18.1.1 is prepared in an isolated LocalASR runtime. Acquisition, published
   wheel hash, RECORD and native signature checks are complete. All 72 new native
   files are unsigned; the owner explicitly accepted the exact exception before
@@ -30,9 +32,9 @@ The candidate standard-library suite passes **113/113**. The external PyAV
 dependency correction passes targeted native qualification. No new model, GPU
 benchmark or architecture work was performed.
 
-The owner authorizes this dependency maintenance, including locks, documentation
-and normal synthetic functional tests, but prohibits publication before focused
-independent review. No vulnerability reproduction or exploit testing is requested.
-Active-runtime replacement and publication require separate owner approval after
-focused review. Any future publication must use only the verified candidate's
-main branch and mark v0.1.0rc3 as a pre-release. Never publish private or rollback branches.
+The owner authorizes the review conditions, documentation and standard regressions,
+but prohibits activation and publication at this stage. No vulnerability reproduction
+or exploit testing is requested. The prepared switch/rollback procedure requires
+explicit everyday-use approval. Publish the corrected LocalASR source first, then
+only this verified candidate's main branch under separate final approval, marking
+v0.1.0rc3 as a pre-release. Never publish private or rollback branches.
