@@ -53,12 +53,13 @@ recordings to a public issue. Reproduce defects with invented material.
 
 ## Publication checks and limits
 
-The candidate is built from an explicit source allowlist, with separate source-only
-history. Files and commit metadata are checked for credentials, personal paths,
-private configuration, generated documents, binaries, model/font/runtime assets
-and Git links/submodules. No automated scan proves absence of every possible secret;
-the owner reports completed focused independent review with GO WITH CONDITIONS.
-Final publication still requires the owner's exact-candidate approval.
+The [RC3 release](RELEASE.md) used an explicit source allowlist and separate
+source-only history. The review covered files and commit metadata, including
+credentials, personal paths, private configuration, generated documents, binaries,
+model and font files, runtimes, Git links and submodules. Automated checks cannot
+prove the absence of every secret. The maintainer reports a focused independent
+review with GO WITH CONDITIONS and authorized publication after those conditions
+were addressed. Runtime approvals remain specific to each installation.
 
 The 113-test standard-library suite includes origin/Host/token enforcement,
 traversal and malformed input rejection, external Python network denial, tampered

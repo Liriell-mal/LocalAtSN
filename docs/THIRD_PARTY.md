@@ -2,7 +2,7 @@
 
 The root MIT license applies to original LocalAtSN code, documentation and original
 synthetic fixtures. It does not relicense dependencies, model weights, fonts or
-recordings. This source-only candidate bundles no third-party implementation,
+recordings. This source-only release bundles no third-party implementation,
 native library, runtime, model weight, font file or audio asset. Web assets are
 first-party source with system font names, not hosted font binaries.
 
@@ -21,7 +21,7 @@ MIT permits this original source release with its copyright/permission notice
 retained. LocalASR's MIT grant is compatible with integration while preserving
 its separate attribution. Referencing externally installed MIT, BSD, Apache,
 Python-licensed or MPL components does not turn them into LocalAtSN MIT code.
-The candidate does not redistribute those components, so their distribution
+The release does not redistribute those components, so their distribution
 notices/source obligations are not replaced by the root license. Any future
 binary bundle needs its own complete component/build review and applicable
 licenses, notices and source offers. No such bundle is approved here.
@@ -32,7 +32,7 @@ Important separate cases:
   FFmpeg/codecs. FFmpeg licensing depends on the actual build; see
   [FFmpeg's official legal guidance](https://ffmpeg.org/legal.html).
 - Certifi and parts of tqdm declare MPL terms. They remain external; no MPL
-  covered files are copied, modified or distributed in this candidate.
+  covered files are copied, modified or distributed in this release.
 - NumPy/Pillow and native wheels may contain additional licensed components.
   Installed metadata alone is not a complete binary redistribution audit.
 - Windows fonts are proprietary. No TTF/TTC/OTF/WOFF files are included. The PDF

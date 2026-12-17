@@ -1,139 +1,96 @@
-# LocalAtSN — Audio to Structured Notes
+# LocalAtSN
 
-LocalAtSN is an experimental Windows application for **fully local audio/video
-transcription and thematic note reconstruction**. It uses LocalASR for timestamped
-transcripts and an installed Ollama model to turn speech into detailed, editable
-notes. The aim is to retain details, examples, qualifications and disagreements
-while removing conversational noise. Generated text can omit or distort meaning.
+**LocalAtSN (Local Audio to Structured Notes)** turns audio and video recordings into timestamped transcripts and editable notes organized by topic. It runs on Windows and works offline after setup.
 
-**0.1.0rc3 — experimental pre-release candidate.** The owner reports successful
-real-world functional acceptance, including operation with the internet
-disconnected. Status is **GO for supervised personal use**. Formal semantic
-qualification is incomplete. This is not a production-readiness claim, a guarantee
-of semantic fidelity, or qualification for sensitive clinical use. Architecture
-and features are frozen; maintenance is limited to actual defects.
+I built LocalAtSN as a personal project to help me revisit long conversations. When a subject comes up several times, I want to read the discussion in one place and still be able to check the original wording.
 
-The owner reports that Claude Code completed focused review of the PyAV
-dependency correction with **GO WITH CONDITIONS**. Targeted isolated functional
-qualification passes. **Publication awaits final owner approval**, after the
-corrected LocalASR source is published; everyday runtime use requires separate approval.
-See [status](STATUS.md) and [evaluation](EVALUATION.md).
+> **Was that a suggestion or a decision?**
+>
+> Follow a reference in the notes to the transcript, then click the timestamp to replay that part of the recording.
 
-## Features
+[Experimental pre-release v0.1.0rc3](https://github.com/Liriell-mal/LocalAtSN/releases/tag/v0.1.0rc3) · [Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [MIT license](LICENSE)
 
-- Automatic, review-first and transcription-only workflows.
-- Local speech recognition, timestamp playback and human transcript correction.
-- Notes reconstructed from the saved transcript; retry notes without retranscribing.
-- Separate raw/corrected transcripts, AI notes and editable notes draft.
-- Local editor with headings, paragraphs, bold/italics, lists, autosave, undo/redo,
-  explicit restoration/recovery and PDF preview.
-- Independent **Full Transcript.pdf**, **Detailed Structured Notes.pdf**, and JSON
-  downloads. PDF regeneration uses saved edits without ASR or model inference.
-- Source references, visible fallback/error notices, cancellation and job cleanup.
+## From recording to notes
 
-The interface is English; transcription is not translated and generated documents
-are requested in the source language. No speaker diarization or clinical analysis.
-References establish traceability, not semantic truth or completeness.
+[LocalASR](https://github.com/Liriell-mal/LocalASR) transcribes the recording on your computer. A local language model running through Ollama uses the saved transcript to group related points, examples, objections and open questions.
 
-## Installation and startup
+![Choose Automatic, Review first or Transcript only, then select the recording language and local model](docs/images/workflow-selection.webp)
 
-This is a **source release**, not a portable installer. Set up the separate
-[LocalASR](https://github.com/Liriell-mal/LocalASR) runtime, a local Ollama service
-and model, and the machine-specific approval record described in
-[Installation](docs/INSTALLATION.md) and [Runtime setup](docs/RUNTIME_REUSE.md).
-LocalAtSN itself uses the Python standard library and includes no package installer.
-Model/runtime acquisition is a separate setup step; the application never pulls
-models or downloads dependencies during startup or use.
+- **Automatic** generates the transcript, notes and PDFs in one run.
+- **Review first** lets you replay, correct and validate the transcript before generating notes.
+- **Transcript only** produces a timestamped transcript without Ollama.
 
-Tested configuration: Windows x64, CPython 3.14.3, Intel i7-14700K, RTX 5080
-with 16 GB VRAM and approximately 32 GiB system RAM. This is the measured baseline,
-not an established minimum. ASR uses Whisper small on CPU. The recommended tested
-notes model uses GPU plus CPU/RAM offload; a dense run reached 31.529 GiB
-whole-system RAM. Leave substantial free memory and disk space; performance and
-fit on other hardware are unqualified. Inputs are limited to five hours and 8 GiB.
-The upload preflight reserves input size plus 3 GiB; decoded audio, models and
-exports can require more. Dense natural five-hour speech remains unqualified.
+Open WAV, MP3, M4A, MP4, MOV or MKV files (codec support varies), or import a [compatible JSON transcript](docs/API.md#canonical-transcript-v1). The interface is in English. LocalAtSN transcribes speech in the original language and asks the model to write the notes in that language.
 
-After setup, create the app environment using your already trusted Python:
+## Review and edit
+
+In **Structured notes**, jump to a section, edit a passage or move a paragraph. The [editor](docs/NOTES_EDITOR.md) saves your draft locally. **View AI Original** shows the generated text without replacing your edits.
+
+![Structured notes editor with section navigation, formatting, original notes and PDF preview controls](docs/images/notes-editor-controls.webp)
+
+Rewording a passage clears its source links. You can still search the transcript and replay the recording.
+
+## Export and storage
+
+Export the **full transcript** and your **edited notes** separately as PDF or JSON. The original AI notes are available as a separate JSON file. You can update a PDF from saved edits without rerunning either model.
+
+<details>
+<summary>See the export and local storage controls</summary>
+
+![Separate PDF and JSON downloads for notes and transcript, with local history and cleanup controls](docs/images/exports-and-storage.webp)
+
+</details>
+
+**History is off by default.** Closing the browser leaves working files on disk. After downloading your files, choose **Confirm exports and remove job**. Your original recording and downloads stay in place. With history on, the job remains until you delete it.
+
+## What testing showed
+
+I tested the workflow with the internet disconnected. [RC3](docs/RELEASE.md) also passed 113 automated regression tests.
+
+In a separate test, an AI coding assistant compared the notes with 120 points selected in advance from a [6,349-word synthetic workshop transcript](evaluation/fixtures/rc2-workshop-dense-en.json). It judged **118 of 120** points faithfully preserved. Both errors were critical.
+
+| Original wording | What changed in the notes |
+| --- | --- |
+| “We haven't selected alarm thresholds yet.” | The notes omitted this caveat. |
+| “We could publish only aggregate counts…” | The notes turned a proposal into a plan. |
+
+That count applies to one transcript. [Independent human evaluation of note fidelity](EVALUATION.md) remains incomplete. **Check names, commitments and decisions against the source.** LocalAtSN does not identify speakers. The model can attribute a statement to the wrong person.
+
+## Install and run
+
+This is a **source release**. Follow the [installation guide](docs/INSTALLATION.md) for Python, LocalASR, Windows fonts and [runtime approval](docs/RUNTIME_REUSE.md). Generating notes also requires Ollama and a local model. LocalAtSN never downloads models or dependencies.
+
+After setup, run these commands in PowerShell from the LocalAtSN folder.
 
 ```powershell
 python -I -B -S -m venv --without-pip .venv
 & '.\Start LocalAtSN.cmd'
 ```
 
-The launcher opens **http://127.0.0.1:8790**. Keep the local Ollama service running
-for notes. To run without opening a browser, or stop an idle instance:
+Next time, double-click **Start LocalAtSN.cmd**. Your browser opens at `http://127.0.0.1:8790`.
 
-```powershell
-& '.\.venv\Scripts\python.exe' -I -B -S launch.py --no-browser
-& '.\.venv\Scripts\python.exe' -I -B -S launch.py --stop --no-browser
-```
+<details>
+<summary>Tested hardware, models and input limits</summary>
 
-Choose WAV, MP3, M4A, MP4, MOV or MKV (codec support also matters), or import a
-canonical transcript JSON. Use **Review first** to correct transcription before
-notes generation. Review the final notes against the recording/transcript before
-relying on them. See the [user guide](docs/USER_GUIDE.md).
+The [test machine](EVALUATION.md) ran Windows x64 and CPython 3.14.3 on an Intel i7-14700K with 32 GiB RAM and an RTX 5080 with 16 GB VRAM. Whisper `small` ran on the CPU. The default notes model, `qwen3.8:27b`, used both GPU and system memory.
 
-## Local models and recommended configuration
+System RAM usage approached 32 GiB in the workshop test. Minimum requirements remain unknown. Inputs are limited to 8 GiB and five hours. Continuous five-hour speech remains untested.
 
-The default tested notes model is `qwen3.8:27b`, Q4_K_M, context **32768**, thinking
-off, temperature 0 and seed 42. The tested model digest and runtime are recorded
-in [evaluation](EVALUATION.md); a mutable model tag is not an exact reproduction.
-`gemma4:12b-it-qat` and `qwen3-vl:8b-instruct-q8_0` were also evaluated locally,
-but no model passed every semantic gate. Other installed models may work through
-Ollama's structured-output API; their quality and compatibility are unqualified.
-Remote/cloud models are rejected. Only locally installed models are offered.
+</details>
 
-Default ASR is `Systran/faster-whisper-small` with speech-region detection
-(`asr_profile: "vad_regions"`). The unchanged LocalASR profile is available as
-`"reference"`; VAD can miss quiet speech. The default reconstruction is thematic;
-`reconstruction: "extractive"` selects the legacy source-excerpt fallback.
-Settings belong in ignored `local.json`; see [configuration](docs/INSTALLATION.md).
-Weights, runtimes and fonts are not included or relicensed by this project.
+## Privacy and project status
 
-## Measured results and limits
+The app listens on `127.0.0.1` and has no telemetry or cloud fallback. Working files are stored in plaintext. Keep them outside synced folders. Cleanup does not securely erase data. See [security and privacy](docs/SECURITY.md).
 
-Historical runs on the configuration above, without new GPU benchmarks:
+[Version 0.1.0rc3](STATUS.md) was published on 13 December 2026 for supervised personal use. Installation on a clean machine, production use and clinical use remain unvalidated.
 
-| Workload | Observed time | Qualification limit |
-| --- | ---: | --- |
-| Service case, 92 synthetic segments | 136.023 s notes processing | Development assessment: 27/27 faithful units; not independent human scoring |
-| Dense case, 907 synthetic segments | 978.803 s notes processing | 118/120 faithful units; critical omission and proposal-strength distortion remain |
-| Sparse five-hour audio, six short speech excerpts | 34.646 s ASR + 12.011 s notes/PDF | Historical profile test; not five hours of continuous natural speech |
+If model loading fails, retry from the saved transcript. **Export your edits before restoring the AI original and regenerating notes.** This sequence can remove the recovery copy.
 
-Later dense tests still showed misleading thematic placement and paraphrased
-repetition. Self-audit, valid citations and successful processing do not certify
-semantic fidelity. Loading can intermittently fail; retries are bounded. The
-publication candidate's standard-library suite passes 113 tests; historical PDF
-and UI checks and their limits are distinguished in [EVALUATION.md](EVALUATION.md).
-The owner's functional/offline acceptance is a reported human observation,
-not an independent security audit or formal semantic scoring exercise.
+## Documentation
 
-## Privacy and storage
+- [Architecture](docs/ARCHITECTURE.md) · [CLI and API](docs/API.md) · [Dependencies](docs/DEPENDENCIES.md)
+- [Testing](docs/TESTING.md) · [Evaluation](EVALUATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-Processing stays on the computer after setup. The app binds to IPv4 loopback,
-uses bundled web assets and has no telemetry, CDN, cloud API or cloud fallback.
-Python network guards are not an OS firewall for native libraries or Ollama.
-Do not expose the app through a proxy, tunnel or network-facing listener.
+## License
 
-History is **OFF by default**, but working files persist for recovery until explicit
-cleanup. Upload copies, decoded audio, transcripts, notes and exports are plaintext
-inside the local job directory. Closing the browser does not erase them or stop
-the server. After saving exports, use the version-bound confirmation to clean an
-OFF-history job, or explicitly delete it. ON-history jobs remain until deletion.
-Cleanup preserves original inputs and downloaded exports. Deletion is not secure
-erasure, and the app does not encrypt storage. Keep job data and browser downloads
-outside synced folders. See [security and privacy](docs/SECURITY.md).
-
-## Documentation and license
-
-- [Installation](docs/INSTALLATION.md), [runtime setup](docs/RUNTIME_REUSE.md)
-- [User guide](docs/USER_GUIDE.md), [notes editor](docs/NOTES_EDITOR.md)
-- [Architecture](docs/ARCHITECTURE.md), [CLI/API](docs/API.md)
-- [Testing](docs/TESTING.md), [troubleshooting](docs/TROUBLESHOOTING.md)
-- [Evaluation](EVALUATION.md), [release review](docs/RELEASE.md)
-- [Third-party rights and notices](docs/THIRD_PARTY.md)
-
-Original LocalAtSN code and original synthetic test fixtures use the [MIT license](LICENSE).
-LocalASR retains its [original MIT copyright and permission notice](LICENSES/LocalASR-MIT.txt).
-Third-party components remain subject to their own terms.
+LocalAtSN’s original code and synthetic test data are released under the [MIT license](LICENSE). LocalASR retains its [original MIT notice](LICENSES/LocalASR-MIT.txt). [Third-party components](docs/THIRD_PARTY.md) keep their own licenses.

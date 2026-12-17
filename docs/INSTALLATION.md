@@ -10,27 +10,20 @@ The dense notes workload nearly filled the measured system RAM.
 
 1. Obtain Python from the [Python Software Foundation](https://www.python.org/).
    Use an installation whose origin and integrity you trust. No installer is included.
-2. Obtain the corrected LocalASR source from its
-   [canonical repository](https://github.com/Liriell-mal/LocalASR).
-   Required correction commit: `590f39d384f84f4f9dcff5fe29d257a9022f0a54`.
-   Follow the [runtime setup guide at that exact commit](https://github.com/Liriell-mal/LocalASR/blob/590f39d384f84f4f9dcff5fe29d257a9022f0a54/docs/PUBLIC_REPRODUCIBILITY.md),
-   including its valid `requirements.txt` / `requirements-lock.txt`, PyAV
-   `18.1.1` wheel hash, remaining advisories and separate download precautions.
-   The owner reports completed Claude Code focused review with GO WITH CONDITIONS.
-   This LocalAtSN candidate must not be published until that corrected LocalASR
-   commit and guide are publicly reachable. It is local-only during preparation.
-   Prepare and review the separate dependency/model inventory and runtime approval;
-   a Git checkout alone provides neither dependencies nor model weights.
-   The historical `12f6cce` baseline pins withdrawn PyAV 18.1.0; do not install it.
-   Targeted isolated qualification is complete, but clean-machine installation
-   remains unqualified. The owner's qualification grant is not everyday-use
-   authorization and is not transferable to another installation.
+2. Use [LocalASR at the revision tested with RC3](https://github.com/Liriell-mal/LocalASR/tree/590f39d384f84f4f9dcff5fe29d257a9022f0a54)
+   (`590f39d384f84f4f9dcff5fe29d257a9022f0a54`). Follow its
+   [runtime setup guide](https://github.com/Liriell-mal/LocalASR/blob/590f39d384f84f4f9dcff5fe29d257a9022f0a54/docs/PUBLIC_REPRODUCIBILITY.md).
+   Review `requirements.txt`, `requirements-lock.txt`, the PyAV 18.1.1 wheel
+   hash, remaining advisories and download precautions. Avoid the earlier
+   `12f6cce` revision, which pins the withdrawn PyAV 18.1.0.
+   Prepare the dependency and model inventory for your machine. The repository
+   does not include the runtime, model weights or the maintainer’s private approval.
 3. Keep LocalASR and LocalAtSN as sibling directories, or set `localasr` in
    LocalAtSN's ignored `local.json`. LocalASR must provide
    `runtime/independent/local.json`, `inventory.json` and its own approved runtime.
-4. Install Ollama separately from [its publisher](https://ollama.com/download/windows)
-   and prepare a local model under its own license. Keep the service on
-   `127.0.0.1:11434`. Transcript-only processing does not need a notes model.
+4. For structured notes, install [Ollama](https://ollama.com/download/windows)
+   separately and prepare a local model under its own license. Keep the service
+   on `127.0.0.1:11434`. You can skip Ollama for **Transcript only**.
    Setup can require internet; app operation does not. LocalAtSN has no pull command.
 5. Use lawfully installed Windows Arial fonts. Tahoma and Microsoft JhengHei are
    optional glyph fallbacks. Fonts are not bundled. Missing glyphs or prohibited
@@ -98,7 +91,6 @@ models, upload copies, decoded audio and outputs. The upload free-space check
 requires input size plus 3 GiB but cannot guarantee enough space for every stage.
 
 After setup, test with invented non-sensitive material, then repeat disconnected
-from the internet. This release's owner acceptance applies to the owner's setup,
-not every installation. The PyAV correction acquired one official wheel and
-qualified an isolated runtime on short synthetic inputs. No clean-machine
-installation or new hardware benchmark has been completed.
+from the internet. The maintainer tested PyAV 18.1.1 in isolation and again after deployment
+on the existing machine. The [results](../EVALUATION.md) apply to that setup.
+A clean-machine LocalAtSN installation remains unverified.

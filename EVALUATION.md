@@ -1,30 +1,20 @@
 # Evaluation and reported human acceptance
 
-## Current decision — 2026-12-13
+## Release and scope of testing
 
-The owner reports successful **real-world functional acceptance**, including
-**offline operation with the internet disconnected**. This supports GO for
-supervised personal use. The owner has frozen architecture/features and limited
-maintenance to actual defects.
+[Version 0.1.0rc3](https://github.com/Liriell-mal/LocalAtSN/releases/tag/v0.1.0rc3) was published on 13 December 2026 for supervised personal use. The maintainer reports successful use on real recordings, including operation with the internet disconnected. No independent reviewer examined private recordings for this report. Correction times, per-workflow scores and independent human ratings were unavailable for that acceptance test.
 
-This is an owner-reported observation, not a test newly executed by the publication
-preparer. No additional per-workflow scores, recording duration, correction counts,
-hardware details or monitoring traces were supplied for this final acceptance.
-Private recordings, transcripts, notes and exports were not accessed to substantiate
-it and are not included. Functional acceptance supersedes the earlier pending
-functional/offline status; it does not establish formal semantic qualification.
+The following checks address different aspects of the [release](docs/RELEASE.md).
 
-Independent Claude Code review of candidate `7b5506f` was **GO WITH CONDITIONS**.
-Subsequent dependency maintenance replaces the planned PyAV 18.1.0 pin with
-18.1.1. The owner reports that Claude Code completed focused review of candidate
-`95ce907db8a1bb6ae8d532733fa381da4294a8ef` with **GO WITH CONDITIONS**. The
-official wheel hash and RECORD match; its 72 native files lack Authenticode
-signatures. The owner explicitly approved the exact exception and subsequently
-withdrew the additional OS filesystem-isolation requirement. Targeted isolated
-functional qualification passes; active-runtime replacement and publication remain
-subject to separate approval. Historical benchmark results below remain historical.
+- **Application behavior.** The RC3 source passed the standard-library regression suite. The maintainer also completed the functional and offline checks described above.
+- **Runtime compatibility.** The maintainer approved the move to PyAV 18.1.1 after isolated qualification. Checks on the updated installation covered transcription, timestamp integrity, transcript PDF and a short synthetic notes export in JSON and PDF. Each new installation requires [its own runtime approval](docs/RUNTIME_REUSE.md).
+- **Fidelity of the notes.** The historical evaluations below still contain critical errors. Independent human scoring remains incomplete. The dependency update did not repeat the semantic evaluation.
+
+The maintainer reports that Claude Code reviewed the initial candidate `7b5506f` and the focused dependency correction `95ce907`, both with **GO WITH CONDITIONS**. The maintainer authorized publication once those conditions were addressed. Architecture and features remain frozen, with maintenance limited to confirmed defects.
 
 ## Targeted PyAV 18.1.1 functional qualification
+
+The PyAV 18.1.1 wheel matched the published SHA-256 and its RECORD entries. All 72 native files lacked Authenticode signatures. The maintainer explicitly accepted the exception for these exact files and withdrew the additional OS filesystem isolation requirement for this test. See the [dependency record](docs/DEPENDENCIES.md) for the artifact and scope of approval.
 
 - Nine synthetic decode cases pass: WAV/MP3/MP4/MOV with a tone and with locally
   generated invented speech, plus a valid six-channel film-order MOV. The custom
@@ -66,13 +56,15 @@ Tags can change; current downloads are not certified to match these observations
 | Service, 92 ASR-shaped segments | 136.023 | 15,504 | 23.933 | 27/27 | 0 percentage points |
 | Dense, 907 ASR-shaped segments | 978.803 | 15,734 | 31.529 | 118/120 | 4.167 percentage points |
 
+The [synthetic workshop transcript](evaluation/fixtures/rc2-workshop-dense-en.json) contains 6,349 words across 60 source segments. The dense test used 907 shorter segments. The two affected passages can be found in the original file under `s000010` (alarm thresholds) and `s000038` (publishing aggregate counts).
+
 Both runs completed without fallback or processing warnings. These are development
 coding-agent assessments against 147 frozen units, **not independent human review**.
 The sources are synthetic, so ASR errors are excluded. Resource peaks include other
 applications and do not establish isolated model memory requirements.
 
-The dense case omitted undecided alarm thresholds (u020) and strengthened a
-proposal into a plan (u076, conservatively scored distorted). A source qualification
+The dense notes omitted that alarm thresholds were still undecided (u020) and
+presented a proposal to publish only aggregate counts as a plan (u076). A source qualification
 was placed under an unrelated acoustic topic. A prior brochure/throughput
 qualification defect (u043) and network/power-switch wording error were corrected
 in this sample. The service output added a minor unsupported assurance. These
@@ -112,16 +104,17 @@ These observations do not establish general loading reliability.
 
 Public audio rights were not established sufficiently for redistribution. No
 audio, derived transcript, generated note, PDF, screenshot or raw model output
-from those experiments is in this candidate. Aggregate numbers are historical
+from those experiments is included in the release. Aggregate numbers are historical
 observations retained in the private development record, not rerun benchmarks.
 
-## Candidate checks
+## RC3 source checks
 
-The **0.1.0rc3** publication tree passes **113/113** standard-library regressions
+The **0.1.0rc3** source tree passed **113/113** standard-library regressions
 using isolated Python (`-I -B -S`). Tests cover origins/hosts/tokens, path handling,
 external Python networking, transcript hashes, reference validation, versioned
-exports, editing/recovery, bounded retries and job cleanup. No ASR, notes-model
-inference or GPU benchmark was run for publication preparation.
+exports, editing/recovery, bounded retries and job cleanup. This suite uses
+synthetic data and mocks. Native ASR and notes checks ran separately. No new
+GPU benchmark was performed for release.
 
 One test's dependence on a historical generated document was replaced by a
 hand-authored v1 context-mapping compatibility fixture. Four evaluation modules
@@ -140,7 +133,7 @@ Test output is written to ignored `work/`. See [testing](docs/TESTING.md).
 | Readability/coherence at least 4/5 | Formal human scoring incomplete; dense coherence rated 3/5 in development |
 | Structurally valid references/timestamps | Automated checks; not semantic support certification |
 | Dense natural five-hour ASR/notes | Unqualified |
-| Clean-machine LocalAtSN installation | Not qualified by this publication preparation |
+| Clean-machine LocalAtSN installation | Unverified for RC3 |
 | Security or clinical certification | Not claimed |
-| Independent final publication review | Owner reports focused Claude Code GO WITH CONDITIONS; documentation/preparation conditions addressed; final publication approval pending |
-| PyAV 18.1.1 dependency correction | Exact qualification artifacts approved; targeted checks pass; everyday-use approval and post-switch smoke tests pending |
+| Publication review | Maintainer reports Claude Code GO WITH CONDITIONS. Conditions addressed and RC3 published on 13 December 2026. |
+| PyAV 18.1.1 dependency correction | Approved and activated on the maintainer’s machine. Targeted qualification and post-update checks passed. |

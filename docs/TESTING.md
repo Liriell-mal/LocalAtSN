@@ -9,7 +9,7 @@ python -I -B -S tests/run_tests.py
 Or use `.venv/Scripts/python.exe` after the no-pip environment setup. The suite uses
 only standard-library code, mocks, loopback HTTP and original synthetic inputs.
 It does not load ASR/PDF native dependencies or models. Results go to ignored
-`work/tests/test-results.json`. The publication candidate passes **113/113**.
+`work/tests/test-results.json`. The [RC3 release](RELEASE.md) passed **113/113** tests.
 
 `evaluation/fixtures/rc2-workshop-dense-en.json` is original invented text for
 boundary/resegmentation regression, not a real recording or private transcript.

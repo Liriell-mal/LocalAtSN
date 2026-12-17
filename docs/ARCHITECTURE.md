@@ -37,5 +37,5 @@ against stale transcript/document versions. `server.py` serves loopback HTTP,
 same-origin actions and bundled assets. `inference.py` allows only local Ollama
 read/inference endpoints and has no model acquisition path.
 
-Product architecture and features are frozen. This candidate changes publication
-metadata/documentation and test packaging, not runtime behavior.
+Architecture and features are frozen for [RC3](RELEASE.md). Maintenance focuses
+on confirmed defects. See [project status](../STATUS.md) for known issues.

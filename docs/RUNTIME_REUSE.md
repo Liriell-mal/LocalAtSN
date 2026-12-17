@@ -4,17 +4,16 @@ The app uses only standard-library Python. ASR and PDF stages run in the separat
 LocalASR runtime, preserving its inventory and reviewed-import controls. This
 source release does not contain that runtime, its approval, or a portable venv.
 
-The current dependency maintenance candidate uses PyAV 18.1.1. The baseline
-approval for 18.1.0 does not cover its new DLL/PYD files or isolated copied paths.
-Complete static artifact checks, obtain the explicit required signature exception,
-then run normal synthetic qualification before preparing a replacement. Preserve
-the previous runtime and its matching configuration/inventory/approval together
-for rollback. No active runtime has yet been replaced by this correction.
-The exact owner qualification grant and signature exception were recorded before
-execution, and targeted normal media/transcription/integration checks pass. The
-owner withdrew the additional OS filesystem-isolation requirement for these
-specific tests. Neither that waiver nor the artifact grant applies automatically
-to another environment. Activation and publication require separate approval.
+The [RC3 release](RELEASE.md) uses PyAV 18.1.1 in the separate LocalASR runtime.
+An approval for 18.1.0 does not cover the new DLL/PYD files or a different path.
+The maintainer approved the exact [unsigned files](DEPENDENCIES.md#pyav-correction),
+tested the updated runtime and activated it on the original machine. Those
+exceptions and the test-specific choice of OS isolation do not transfer.
+
+On a new installation or upgrade, complete static checks and obtain any required
+signature exceptions before loading the native files. Use synthetic media to
+test a new runtime separately before activating it for everyday use. For rollback,
+keep the previous runtime, configuration, inventory and matching approval together.
 
 First complete LocalASR's own runtime setup and approval. The integration expects
 `runtime/independent/local.json` (including `python`), `inventory.json`, and the

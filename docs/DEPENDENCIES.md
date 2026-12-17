@@ -1,15 +1,15 @@
-# External dependency baseline and maintenance candidate
+# External dependencies for LocalAtSN RC3
 
-All entries are separately installed and **not bundled**. This is a sanitized
-record of existing distribution metadata, not an installation lock, provenance
-certification or complete native-binary license audit. See [third-party rights](THIRD_PARTY.md).
-The table preserves the historical baseline except the explicitly marked PyAV
-maintenance candidate. The active owner runtime has not yet been replaced.
+All entries are installed separately. This table records the distribution metadata
+observed on the tested system, updated to reflect the PyAV 18.1.1 deployment.
+For installation, use the [pinned LocalASR guide](INSTALLATION.md). This inventory
+does not certify provenance or provide a complete native license audit. See
+[third-party rights](THIRD_PARTY.md).
 
 | Distribution | Observed version | Declared license (installed metadata) |
 | --- | --- | --- |
 | anyio | 4.14.2 | MIT |
-| av | 18.1.1 isolated qualification; active historical baseline 18.1.0 | BSD-3-Clause; bundled native libraries have separate terms |
+| av | 18.1.1 | BSD-3-Clause; bundled native libraries have separate terms |
 | certifi | 2026.7.22 | MPL-2.0 |
 | charset-normalizer | 3.5.1 | MIT |
 | click | 8.4.2 | BSD-3-Clause |
@@ -53,9 +53,11 @@ upgrade is included. Python >=3.11 and faster-whisper 1.2.1's `av>=11` requireme
 accept the selected version statically. Targeted native decoding, transcription
 and integration checks pass on the existing Python 3.14.3 Windows x64 environment.
 
-The acquired wheel matches its published hash and RECORD; all 72 native files
-are unsigned Authenticode. The isolated runtime needs its own explicit approval,
-including any accepted signature exception. The owner granted that exact exception
-for this qualification; it is not transferable to other installations or hashes.
-Do not reuse the baseline approval. Active-runtime replacement is not authorized.
-These binaries, inventories, local paths and approval files are not redistributed.
+The wheel matched its published hash and RECORD. All 72 native files lacked
+Authenticode signatures. The maintainer explicitly approved the exception for
+these exact files and activated the updated runtime after targeted qualification.
+Post-update checks are recorded in [evaluation](../EVALUATION.md).
+
+Every other installation needs [its own approval](RUNTIME_REUSE.md). A previous
+grant does not cover another inventory, version or path. The source release
+excludes these binaries, machine-specific inventories, paths and approval files.
