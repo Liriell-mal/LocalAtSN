@@ -1,4 +1,5 @@
 """Durable, serial jobs with cancellable stage processes and retryable notes."""
+import hashlib
 import os
 import subprocess
 import sys
@@ -74,6 +75,7 @@ def worker(root, identifier, stage):
             temporary.write_bytes(output)
             os.replace(temporary, path / (stage + ".pdf"))
             write(path / (stage + ".version.json"), {"source_sha256": source["sha256"],
+                "pdf_sha256": hashlib.sha256(output).hexdigest(),
                 "notes_sha256": notes["sha256"] if notes else None,
                 "document_sha256": saved["sha256"] if document else None,
                 "export_sha256": document["sha256"] if document else None})
@@ -152,6 +154,7 @@ class Manager:
     def _run(self, identifier, pdf_only):
         started = time.monotonic()
         export_errors = []
+        compact = False
         try:
             meta = self.store.get(identifier)
             if not meta["transcript"] and not self._stage(identifier, "asr"):
@@ -185,13 +188,24 @@ class Manager:
             label = "Exports ready; reconstruction failed" if state == "failed" else "Exports ready; partial reconstruction" if state == "partial" else "Ready to review and export"
             self.store.update(identifier, status="complete", delivery_status="exported", stage=label, progress=100,
                 total_seconds=round(time.monotonic() - started, 3), error=None, export_errors=[])
+            compact = (meta.get("owned_upload") and meta.get("media_file")
+                       and not meta.get("media_compacted") and state not in {"failed", "partial"})
         except Exception as error:
             self.store.update(identifier, status="error", error=type(error).__name__, stage="Check local runtime configuration; transcript retained")
         finally:
-            if self.cancelled.is_set():
-                self.store.update(identifier, status="cancelled", stage="Cancelled; saved transcript is retained")
             with self.lock:
-                self.active = None
+                try:
+                    if self.cancelled.is_set():
+                        self.store.update(identifier, status="cancelled", stage="Cancelled; saved transcript is retained")
+                    elif compact:
+                        from .media import reclaim
+                        try:
+                            reclaim(self.store, identifier, compact=True)
+                            self.store.update(identifier, media_compacted=True, media_cleanup_pending=False)
+                        except (OSError, ValueError, KeyError, TypeError, EOFError, AttributeError):
+                            self.store.update(identifier, media_cleanup_pending=True)
+                finally:
+                    self.active = None
 
     def correct(self, identifier, texts, source_hash):
         with self.lock:
@@ -289,10 +303,11 @@ class Manager:
         with self.lock:
             self.store.update(identifier, history=enabled)
 
-    def confirm_export(self, identifier, source_hash, document_hash, saved, expected_history=None):
+    def confirm_export(self, identifier, source_hash, document_hash, saved, expected_history=None, media_token=None):
         """Browser downloads cannot prove that a file was saved; require confirmation.
 
-        History OFF removes the owned working directory. History ON retains it.
+        History OFF removes the owned working directory. History ON keeps the
+        documents and releases playback only with a matching media preview.
         Bind confirmation to current versions so another tab cannot erase new edits.
         """
         from .document import current_document
@@ -309,7 +324,14 @@ class Manager:
             expected = current_document(path)[0]["sha256"] if meta["notes"] else None
             if document_hash != expected:
                 raise ValueError("DOCUMENT_REVISION_CONFLICT_RELOAD")
+            if meta.get("media_file") and not meta["history"]:
+                from .media import preview
+                if preview(self.store, identifier)["token"] != media_token:
+                    raise ValueError("MEDIA_PREVIEW_CHANGED")
             if meta["history"]:
+                if media_token:
+                    from .media import reclaim
+                    reclaim(self.store, identifier, token=media_token)
                 self.store.update(identifier, export_confirmation={"source_sha256": source_hash, "document_sha256": document_hash})
                 return {"removed": False, "history": True}
             self.store.delete(identifier)

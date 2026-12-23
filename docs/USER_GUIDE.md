@@ -82,18 +82,32 @@ on restart. Progress indicates known stages/chunks, not a fabricated ETA.
 
 ## Retention and deletion
 
-History is OFF by default. Working files remain temporarily recoverable if you
-close the tab or processing stops. Save the exports you need, then select
-**I saved my exports** confirmation. This confirmation
-removes the job's working directory, including media copies, transcript versions,
-AI notes and edited notes. Original input files and downloaded exports remain.
-A stale confirmation from another document version is rejected.
+History is OFF by default. The browser uploads a working copy so a job can
+resume after you close the tab. Do not remove individual files in the job
+directory. A failed, cancelled or interrupted job keeps its recovery files.
+Complete supervised review, retry failed stages and regenerate any missing or
+stale PDFs before cleaning up.
 
-With History ON, the same export confirmation retains the job in local history.
-You can reopen or explicitly delete it later. Turning history off prepares the job
-for cleanup at its next export confirmation; it does not silently erase unfinished
-work. Browser download initiation alone cannot establish that you saved a file,
-so closing the tab or clicking a download link is not treated as confirmation.
+On new imports, after verifying the saved results, LocalAtSN normally keeps
+only the smaller of the upload and its full-length decoded audio for playback.
+An earlier failed attempt may leave additional audio until explicit cleanup.
+Older imports are never compacted automatically.
+
+In **Exports & storage**, check that you have the original and saved downloads.
+
+- **Preview media cleanup** shows the media size and file count for this job.
+  Cancel to keep everything. Confirm to give up playback while keeping the job,
+  timestamped transcript, notes, edits and PDFs. This also works for older jobs.
+- **Confirm exports and remove job** (History OFF) removes the entire selected
+  job, including local document versions. The preview counts only media bytes.
+- **Confirm exports and keep job** (History ON) keeps documents in history.
+  For new recordings, confirmation also releases playback as shown in the prompt.
+  For an older job, use the separate media preview to release playback.
+- **Delete job and working files** discards the selected job regardless of
+  history, even if unfinished. Use it only to abandon work you no longer need.
+
+Changing the history setting, downloading files or closing the tab never confirms
+an export. Original input files and downloaded exports stay on disk.
 
 Keep the data directory and browser download destination outside cloud-synced
 folders. The browser chooses download destinations; LocalAtSN cannot enforce

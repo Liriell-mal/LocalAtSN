@@ -40,6 +40,12 @@ job; ON-history jobs remain until deletion. Confirmation checks the versions the
 user saw. A download request alone never triggers cleanup. Maximum retained job
 count is 30, with no automatic expiry.
 
+Only new uploads receive a file ownership record. Once the saved results pass
+verification, the app normally keeps one playback file. Older recordings require
+manual cleanup. The media preview binds confirmation to the selected job, its
+documents and the file identities. Confirming exports for new recordings also
+releases playback when history is on. Failed jobs retain their recovery files.
+
 Cleanup preserves original media and browser downloads. Deletion is not secure
 erasure. LocalAtSN does not encrypt disk data. Browser/OS caches, backups and synced
 download folders may retain copies. Keep job data and exports outside cloud sync;

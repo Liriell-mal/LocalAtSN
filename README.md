@@ -10,6 +10,20 @@ I built LocalAtSN as a personal project to help me revisit long conversations. W
 
 [Experimental pre-release v0.1.0rc3](https://github.com/Liriell-mal/LocalAtSN/releases/tag/v0.1.0rc3) · [Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [MIT license](LICENSE)
 
+## Update 2 — Media storage cleanup
+
+Finished jobs used to keep both the uploaded recording and a decoded audio
+file. Large video imports could fill the drive over time. After verifying the
+saved results, LocalAtSN normally keeps just one file for playback. Failed or
+interrupted jobs retain their recovery files.
+
+**Existing jobs are never cleaned up automatically.** Open **Exports & storage**
+and select **Preview media cleanup** to see how much space you can recover.
+If you confirm, you lose playback for that job but keep its transcript, notes,
+PDFs and the original recording outside LocalAtSN.
+
+Previous update · [Update 1 — PyAV 18.1.1](STATUS.md)
+
 ## From recording to notes
 
 [LocalASR](https://github.com/Liriell-mal/LocalASR) transcribes the recording on your computer. A local language model running through Ollama uses the saved transcript to group related points, examples, objections and open questions.
@@ -42,6 +56,11 @@ Export the **full transcript** and your **edited notes** separately as PDF or JS
 </details>
 
 **History is off by default.** Closing the browser leaves working files on disk. After downloading your files, choose **Confirm exports and remove job**. Your original recording and downloads stay in place. With history on, the job remains until you delete it.
+
+New recordings normally keep one playback file after verified processing.
+Confirming exports for a new recording also releases playback, even with history
+on. Use **Preview media cleanup** to check how much space you can free while
+keeping the documents in a finished job. This works for older jobs too.
 
 ## What testing showed
 

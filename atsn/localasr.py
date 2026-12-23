@@ -60,7 +60,8 @@ def transcribe(job_path, metadata, progress):
     result = transcript(raw["segments"], state["duration_seconds"], state.get("detected_language", "und"))
     from .audio_quality import digital_silence
     write(job_path / "asr-quality.json", digital_silence(store.project(identifier) / "work" / "audio.wav", result))
-    write(job_path / "asr-measurements.json", {"asr_profile": "reference", **{k: state.get(k) for k in (
+    write(job_path / "asr-measurements.json", {"asr_profile": "reference",
+        "playback_wav": f"asr/projects/{identifier}/work/audio.wav", **{k: state.get(k) for k in (
         "asr_seconds", "total_seconds", "model", "model_revision", "versions", "device", "compute_type",
         "duration_seconds", "source_unchanged", "source_mtime_unchanged", "asr_timestamp_adjustment")}})
     return result

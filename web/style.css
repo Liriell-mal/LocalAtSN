@@ -800,3 +800,14 @@ input[type=search] {
   padding:.8rem;
   color:#573900
 }
+#storage-dialog {
+  width:min(30rem,92vw);
+  border:1px solid var(--border);
+  border-radius:1rem;
+  color:var(--ink);
+  padding:1.5rem;
+  overflow-wrap:anywhere
+}
+#storage-dialog::backdrop {
+  background:#14243b80
+}

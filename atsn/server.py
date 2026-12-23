@@ -224,7 +224,9 @@ class Handler(BaseHTTPRequestHandler):
                     meta = self.server.store.get(identifier)
                     if not meta.get("media_file"):
                         raise FileNotFoundError("MEDIA_NOT_AVAILABLE")
-                    media = directory / meta["media_file"]
+                    media = local_path(directory / meta["media_file"])
+                    if not media.is_relative_to(directory):
+                        raise ValueError("UNSAFE_MEDIA")
                     self.send_file(media, mimetypes.guess_type(str(media))[0] or "application/octet-stream", ranged=True)
                 else:
                     raise FileNotFoundError("NOT_FOUND")
@@ -299,7 +301,9 @@ class Handler(BaseHTTPRequestHandler):
                 write(directory / "transcript.json", source)
                 self.server.store.update(identifier, transcript=True, revision=0, source_sha256=source["sha256"])
             else:
-                self.server.store.update(identifier, media_file=destination.name)
+                from .media import identity
+                self.server.store.update(identifier, media_file=destination.name,
+                    owned_upload={"name": destination.name, "identity": identity(destination)})
             self.server.manager.launch(identifier)
             self.respond(self.server.store.get(identifier), 201)
         except Exception:
@@ -344,17 +348,34 @@ class Handler(BaseHTTPRequestHandler):
                 return
             elif action == "notes-preview":
                 manager.preview_document(identifier, body.get("sha256"))
+            elif action in {"media-preview", "release-media"}:
+                from .media import preview, reclaim
+                with manager.lock:
+                    if manager.active == identifier:
+                        raise ValueError("WAIT_FOR_JOB_BEFORE_CLEANUP")
+                    if action == "media-preview":
+                        result = preview(manager.store, identifier)
+                    else:
+                        if body.get("confirmed") is not True or not body.get("token"):
+                            raise ValueError("CONFIRM_MEDIA_RELEASE_FIRST")
+                        result = {"bytes": reclaim(manager.store, identifier, token=body["token"])}
+                self.respond(result)
+                return
             elif action == "confirm-export":
                 if type(body.get("history")) is not bool:
                     raise ValueError("BOOLEAN_REQUIRED")
-                self.respond(manager.confirm_export(identifier, body.get("source_sha256"), body.get("document_sha256"), body.get("exports_saved"), body["history"]))
+                self.respond(manager.confirm_export(identifier, body.get("source_sha256"), body.get("document_sha256"),
+                                                    body.get("exports_saved"), body["history"], body.get("media_token")))
                 return
             elif action == "history":
                 manager.set_history(identifier, body.get("enabled"))
             elif action in {"delete", "cleanup"}:
                 if action == "cleanup" and body.get("exports_saved") is not True:
                     raise ValueError("CONFIRM_EXPORTS_SAVED_FIRST")
-                manager.delete(identifier)
+                with manager.lock:
+                    if action == "cleanup" and manager.store.get(identifier).get("media_file"):
+                        raise ValueError("USE_CONFIRM_EXPORT_WITH_MEDIA_PREVIEW")
+                    manager.delete(identifier)
             else:
                 raise ValueError("UNKNOWN_ACTION")
             self.respond({"ok": True})

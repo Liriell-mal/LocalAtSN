@@ -42,8 +42,19 @@
 <section id="notes-preview-panel" class="notes-preview" aria-label="Saved notes PDF preview" hidden><div class="notes-save-bar"><h3>Saved document preview</h3><a id="notes-preview-open" target="_blank" rel="noopener">Open PDF in a new tab</a><button id="notes-close-preview" class="secondary">Close preview</button></div><p class="help">If your browser cannot display the preview here, open the PDF in a new tab.</p><iframe id="notes-preview-frame" title="Structured notes PDF preview"></iframe></section></section>
 <section id="exports-panel" role="tabpanel" aria-labelledby="exports-tab" hidden><h2>Your exports</h2><p>Download each file you need. Notes are saved before download. Empty blocks and sections are skipped.</p><div id="downloads" class="download-grid"></div><div class="card storage-card"><h3>Local storage</h3><label class="check"><input id="keep-history" type="checkbox"> Keep this job in local history</label><p>Confirm exports after saving your files. History ON keeps this job. History OFF removes it.</p>
 <button id="cleanup" class="secondary">Confirm exports</button>
+<button id="release-media" class="secondary" hidden>Preview media cleanup</button>
+<p class="help">Preview media cleanup to free space without deleting this job. Removing media ends playback. Confirming exports for a new recording also releases playback.</p>
 <p>Delete removes this job even when history is on.</p>
 <button id="delete" class="danger">Delete job and working files</button>
-<p class="help">Both actions leave other jobs, original media and downloaded files untouched.</p></div></section>
+<p class="help">Other jobs, originals and downloads stay on disk.</p></div></section>
 </section></main>
+<dialog id="storage-dialog" aria-labelledby="storage-title" aria-describedby="storage-effect">
+<form method="dialog">
+<h2 id="storage-title">Local storage</h2>
+<strong id="storage-name"></strong>
+<p id="storage-effect"></p>
+<button value="cancel" class="secondary" autofocus>Cancel</button>
+<button value="confirmed" id="storage-accept" class="danger">Confirm</button>
+</form>
+</dialog>
 </body></html>
