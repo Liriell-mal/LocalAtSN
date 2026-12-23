@@ -11,12 +11,18 @@ async function runDownloadUITests(appSource) {
       remove() { if (this.parent) this.parent.children = this.parent.children.filter(c => c !== this); this.parent = null; }
       setAttribute(key, value) { this[key] = value; }
       removeAttribute(key) { delete this[key]; }
+      pause() {}
+      load() {}
       click() { if (this.tagName === 'a') downloads.push({url: this.href, filename: this.download}); else return this.onclick?.({preventDefault() {}}); }
     }
     const document = {getElementById(id) { if (!elements.has(id)) elements.set(id, new Element('div')); return elements.get(id); },
       createElement: tag => new Element(tag), querySelectorAll: () => [], body: new Element('body')};
     class Editor { constructor(options) { this.options = options; this.document = {sha256: 'document-hash'}; } async flush() {} clear() {} hidePreview() {} setBusy() {} updatePreview() {} }
     const window = {confirm: () => true, addEventListener() {}};
+    document.getElementById('storage-dialog').showModal = function () {
+      this.returnValue = window.confirm(document.getElementById('storage-effect').textContent) ? 'confirmed' : 'cancel';
+      this.onclose();
+    };
     let response = async path => ({ok: true, status: 200, json: async () => path === '/api/config' ? {token: 'synthetic', models: [], runtime_approved: true} : [], blob: async () => ({key: path})});
     const fetch = async (path, options) => { requests.push({path, options}); return response(path, options); };
     let sequence = 0;
@@ -32,6 +38,19 @@ async function runDownloadUITests(appSource) {
   }
   async function ready() { const f = fixture(); for (let i = 0; i < 10; i++) await Promise.resolve(); f.requests.length = 0; f.app.renderDownloads(f.job); return f; }
   const click = link => link.onclick({preventDefault() {}});
+  for (const allow of [false, true]) {
+    const f = await ready();
+    f.respond(async path => ({ok: true, json: async () => path.endsWith('media-preview')
+      ? {bytes: 1048576, count: 2, token: 'preview'} : {...f.job, status: 'complete', notes: false}}));
+    let prompt = '';
+    f.window.confirm = text => { prompt = text; return allow; };
+    await f.document.getElementById('release-media').onclick();
+    const releases = f.requests.filter(r => r.path.endsWith('release-media'));
+    assert(prompt.includes('1.0 MiB') && prompt.includes('Playback'), 'Missing space or playback warning');
+    assert(releases.length === Number(allow), 'Unexpected release after preview');
+    if (allow) assert(JSON.parse(releases[0].options.body).token === 'preview', 'Missing preview token');
+    checks.push('media cleanup ' + (allow ? 'confirmed' : 'cancelled'));
+  }
   {
     const f = await ready(), links = f.links();
     f.app.renderDownloads({...f.job});

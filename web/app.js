@@ -6,6 +6,11 @@ let downloadListKey = '', savedRevisionLabel;
 const pageSize = 20;
 const busyStates = new Set(['queued', 'transcribing', 'organizing', 'exporting']);
 const messages = {
+  KEEP_MEDIA_FOR_RECOVERY: 'Media kept for recovery. Finish processing and check all saved documents before cleanup.',
+  MEDIA_PREVIEW_CHANGED: 'The files changed. Preview media cleanup again.',
+  MEDIA_CHANGED: 'The working copy changed. Cleanup stopped.',
+  INVALID_SAVED_PDF: 'A saved PDF is incomplete or changed. Regenerate the PDFs before media cleanup.',
+  UNSAFE_MEDIA: 'LocalAtSN could not verify the working media. Cleanup stopped.',
   NO_SPEECH_DETECTED_REVIEW_AUDIO_OR_USE_REFERENCE_PROFILE: 'No speech was detected. Check the recording and language. The original recognition profile is available in local configuration if quiet speech was missed.',
   LOCALATSN_RUNTIME_REUSE_APPROVAL_REQUIRED: 'The existing ASR/PDF runtime needs a LocalAtSN approval record. See docs/RUNTIME_REUSE.md.',
   MODEL_NOT_INSTALLED_LOCALLY: 'The selected model is not installed locally. Select an existing model; the app never downloads one.',
@@ -114,7 +119,11 @@ async function refreshCurrent() {
   if (job.asr_warning_count) $('job-help').textContent += ` ASR review warning: ${job.asr_warning_count} original segments fall in digitally silent intervals. Review the marked passages against the recording.`;
   if (job.note_warnings || job.fallback_used) $('job-help').textContent += ` Reconstruction needs review. ${job.fallback_used ? 'Extractive fallback is present. ' : ''}${job.note_warnings || 0} processing warnings: ${(job.note_warning_codes || []).join(', ')}.`;
   if (job.export_errors?.length) $('job-help').textContent += ` Partial export failure: ${job.export_errors.join(', ')}. Available files can still be saved; retry PDFs without rerunning recognition.`;
-  $('cleanup').disabled = busy || !job.transcript || dirty || notesEditor.unsaved;
+  const mediaBlocked = job.status !== 'complete' || ['failed', 'partial'].includes(job.reconstruction_status);
+  $('cleanup').disabled = busy || !job.transcript || dirty || notesEditor.unsaved || Boolean(job.media_file && mediaBlocked);
+  $('release-media').hidden = !job.media_file;
+  $('release-media').disabled = mediaBlocked || dirty || notesEditor.unsaved;
+  if (job.media_cleanup_pending && job.media_file) $('job-help').textContent += ' Working media retained. Review media cleanup under Exports & storage.';
   $('cleanup').textContent = job.history ? 'Confirm exports and keep job' : 'Confirm exports and remove job';
   $('cancel').hidden = !busy;
   $('retry').hidden = busy || job.mode === 'transcription';
@@ -132,6 +141,11 @@ async function refreshCurrent() {
     shownHash = source.sha256; renderSegments();
   }
   $('revision').textContent = source ? `Revision ${source.revision} · ${source.reviewed ? 'Human validated' : 'Unreviewed'} · ${source.segments.length} timestamped segments` : 'The transcript will appear here after transcription.';
+  if ($('player').dataset.media !== (job.media_file || '')) {
+    $('player').dataset.media = job.media_file || '';
+    $('player').removeAttribute('src');
+    document.querySelectorAll('.segment button').forEach(button => { button.disabled = !job.media_file; });
+  }
   if (job.media_file && !$('player').getAttribute('src')) $('player').src = `/api/jobs/${id}/media`;
   $('player').hidden = !job.media_file; $('playback-help').hidden = !job.media_file;
   if (job.notes && lastNotes !== job.updated && !notesEditor.unsaved) {
@@ -291,13 +305,26 @@ $('retry').onclick = () => { if (dirty) notify('Save and validate your correctio
 $('retry-pdfs').onclick = () => { if (dirty) notify('Save your corrections before exporting.', true); else action('retry', {pdf_only: true}); };
 $('cancel').onclick = () => action('cancel');
 $('keep-history').onchange = () => action('history', {enabled: $('keep-history').checked});
+function confirmStorage(job, effect, action) {
+  const dialog = $('storage-dialog');
+  $('storage-name').textContent = job.name;
+  $('storage-effect').textContent = effect;
+  $('storage-accept').textContent = action;
+  dialog.returnValue = '';
+  return new Promise(resolve => {
+    dialog.onclose = () => resolve(dialog.returnValue === 'confirmed');
+    dialog.showModal();
+  });
+}
 async function removeJob() {
-  if (!current || pending || !window.confirm('Delete this job and all its working files regardless of history? This cannot be undone.')) return;
+  if (!current || pending) return;
   const id = current.id, selection = navigation;
   pending = true;
   try {
+    if (!await confirmStorage(current, 'Delete this job and all its working files regardless of history? This cannot be undone.', 'Delete job')) return;
     await notesEditor.flush();
     if (current?.id !== id || selection !== navigation) return;
+    if (current.media_file) stopPlayback();
     await api('/api/jobs/' + id + '/delete', {});
     if (current?.id === id && selection === navigation) {
       leaveWorkspace();
@@ -306,6 +333,33 @@ async function removeJob() {
   } catch (error) { notify(readable(error), true); }
   finally { pending = false; }
 }
+function mediaSize(plan) {
+  const size = plan.bytes >= 1073741824 ? (plan.bytes / 1073741824).toFixed(2) + ' GiB' :
+    (plan.bytes / 1048576).toFixed(1) + ' MiB';
+  return size + ' of working media (' + plan.count + (plan.count === 1 ? ' file)' : ' files)');
+}
+function mediaSummary(plan) {
+  return 'Release ' + mediaSize(plan) + '? Playback will stop. Saved documents stay in this job. Check that you have the original recording. Originals and downloads stay on disk.';
+}
+function stopPlayback() {
+  $('player').pause(); $('player').removeAttribute('src'); $('player').load();
+}
+$('release-media').onclick = async () => {
+  if (!current || pending || dirty || notesEditor.unsaved) return;
+  const id = current.id, selection = navigation;
+  pending = true;
+  try {
+    const plan = await api('/api/jobs/' + id + '/media-preview', {});
+    if (selection !== navigation || dirty || notesEditor.unsaved) return;
+    if (!await confirmStorage(current, mediaSummary(plan), 'Remove media')) return;
+    if (selection !== navigation || dirty || notesEditor.unsaved) return;
+    stopPlayback();
+    await api('/api/jobs/' + id + '/release-media', {token: plan.token, confirmed: true});
+    notify('Working media removed. Saved documents retained.');
+    await refreshCurrent();
+  } catch (error) { notify(readable(error), true); }
+  finally { pending = false; }
+};
 $('cleanup').onclick = async () => {
   if (!current || pending || dirty) return;
   pending = true;
@@ -317,8 +371,16 @@ $('cleanup').onclick = async () => {
     // Confirm only the version displayed/saved in this tab, never silently
     // substitute a newer draft from another tab just before deleting work.
     const documentHash = job.notes ? notesEditor.document?.sha256 : null;
-    if (!window.confirm(job.history ? 'Confirm you saved the exports you need. This job will remain in local history.' : 'Confirm you saved the exports you need. History is OFF: all temporary data for this job will now be removed. Original files and downloaded exports remain.')) return;
-    const result = await api(`/api/jobs/${id}/confirm-export`, {exports_saved: true, source_sha256: source.sha256, document_sha256: documentHash, history: job.history});
+    const plan = job.media_file && (!job.history || job.owned_upload) ? await api('/api/jobs/' + id + '/media-preview', {}) : null;
+    if (selection !== navigation || dirty || notesEditor.unsaved) return;
+    const effect = job.history ? (plan ? mediaSummary(plan) : 'This job stays in history.') :
+      'History is OFF. Remove this job and all its documents' + (plan ? ', including ' + mediaSize(plan) : '') + '? Originals and downloaded exports stay on disk.';
+    const accept = job.history ? (plan ? 'Keep job and remove media' : 'Keep job') : 'Remove job';
+    if (!await confirmStorage(job, 'Confirm you saved your exports. ' + effect, accept)) return;
+    if (selection !== navigation || dirty || notesEditor.unsaved) return;
+    if (plan) stopPlayback();
+    const result = await api(`/api/jobs/${id}/confirm-export`, {exports_saved: true, source_sha256: source.sha256, document_sha256: documentHash, history: job.history, media_token: plan?.token});
+    if (plan && !result.removed && selection === navigation) await refreshCurrent();
     if (result.removed && current?.id === id && navigation === selection) leaveWorkspace();
     notify(result.removed ? 'Export confirmed. Temporary working data was removed; original files and downloaded exports remain.' : 'Export confirmed. This job is retained in local history.');
     await loadJobs();

@@ -96,6 +96,7 @@ def transcribe_regions(job_path, metadata, progress):
             if before != after or before_stat.st_mtime_ns != source.stat().st_mtime_ns:
                 raise ValueError("SOURCE_INTEGRITY_FAILED")
     write(job_path / "asr-quality.json", digital_silence(decoded, result))
-    measurements.update(total_seconds=round(time.monotonic() - started, 3), source_unchanged=True, source_mtime_unchanged=True)
+    measurements.update(total_seconds=round(time.monotonic() - started, 3), source_unchanged=True, source_mtime_unchanged=True,
+                        playback_wav=decoded.relative_to(job_path).as_posix())
     write(job_path / "asr-measurements.json", measurements)
     return result

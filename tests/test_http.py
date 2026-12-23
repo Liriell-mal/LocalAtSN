@@ -11,6 +11,23 @@ from test_core import sample
 
 
 class HTTPTests(unittest.TestCase):
+    def test_cleanup_needs_preview_and_confirmation(self):
+        from test_media import fixture
+        key, upload, wav = fixture(self.server.store, owned=False)
+        url = "/api/jobs/" + key + "/"
+        self.server.manager.active = key
+        self.assertNotEqual(self.request("POST", url + "media-preview", {})[0], 200)
+        self.server.manager.active = None
+        self.assertEqual(self.request("POST", url + "cleanup", {"exports_saved": True})[0], 400)
+        plan = json.loads(self.request("POST", url + "media-preview", {})[2])
+        body = {"token": plan["token"]}
+        self.assertNotEqual(self.request("POST", url + "release-media", body)[0], 200)
+        self.assertTrue(upload.exists() and wav.exists())
+        body["confirmed"] = True
+        self.assertEqual(self.request("POST", url + "release-media", body)[0], 200)
+        self.assertFalse(upload.exists() or wav.exists())
+        self.assertTrue((upload.parent / "raw.json").exists())
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.server = LocalServer(Store(Path(self.temp.name) / "jobs"), 0)

@@ -81,7 +81,9 @@ Content-Length. There is no CORS API for foreign websites.
 | `GET /api/jobs/{id}` | Status and currently valid exports |
 | `GET /api/jobs/{id}/transcript.json` or `/notes.json` | Canonical document export |
 | `GET /api/jobs/{id}/transcript.pdf` or `/notes.pdf` | Independently download a version-checked PDF |
-| `GET /api/jobs/{id}/media` | Original uploaded working copy, byte-range playback |
+| `GET /api/jobs/{id}/media` | Current playback copy (upload or decoded WAV), byte ranges until released |
+| `POST /api/jobs/{id}/media-preview` | Returns media bytes, count, playback flag and a token for the verified job and files |
+| `POST /api/jobs/{id}/release-media` | Requires `confirmed: true` and fresh preview `token`. Retains documents and removes working media only |
 | `POST /api/jobs/{id}/correct` | `{ "sha256": "expected", "texts": { "s000001": "edited text" } }` for every segment |
 | `POST /api/jobs/{id}/retry` | Retry from saved source; `pdf_only: true` skips notes regeneration |
 | `POST /api/jobs/{id}/cancel` | Cancel the owned active stage |
@@ -90,8 +92,8 @@ Content-Length. There is no CORS API for foreign websites.
 | `POST /api/jobs/{id}/notes-document` | Save `blocks` against the current document `sha256` |
 | `POST /api/jobs/{id}/notes-preview` | Regenerate PDF from saved document `sha256`, without ASR/LLM |
 | `GET /api/jobs/{id}/notes-preview` | Inline current PDF; stale versions are rejected |
-| `POST /api/jobs/{id}/confirm-export` | Requires `exports_saved: true`, current `source_sha256`, `document_sha256` (null if no notes), and viewed Boolean `history`; OFF removes working data, ON retains it |
-| `POST /api/jobs/{id}/cleanup` | Requires `exports_saved: true`, removes this job only |
+| `POST /api/jobs/{id}/confirm-export` | Requires `exports_saved: true`, current `source_sha256`, `document_sha256` (null if no notes), and viewed Boolean `history`. OFF requires the preview token as `media_token` if media remains and removes the job. ON keeps documents and releases media only if a fresh `media_token` is supplied |
+| `POST /api/jobs/{id}/cleanup` | Legacy action for jobs without media. Requires `exports_saved: true` |
 | `POST /api/jobs/{id}/delete` | Explicit job deletion |
 | `POST /api/shutdown` | Stop an idle server |
 
